@@ -3,138 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dzejkubinek · montaż shortów, grafiki, aplikacje do zabawy</title>
-  <meta name="description" content="Montuję pionowe shorty na TikToka, Reels i YouTube Shorts, robię grafiki i overlaye oraz szybkie aplikacje do zabawy: teleturnieje, gry imprezowe.">
-  <meta property="og:title" content="Dzejkubinek · montaż shortów i aplikacje do zabawy">
-  <meta property="og:description" content="Shorty, które ogląda się do końca. Grafiki, overlaye, teleturnieje i gry imprezowe na zamówienie.">
+  <title>Dzejkubinek: montaż, grafika, gry</title>
+  <meta name="description" content="Montuję shorty, robię plakaty i overlaye na stream, piszę teleturnieje i gry imprezowe.">
+  <meta property="og:title" content="Dzejkubinek: montaż, grafika, gry">
+  <meta property="og:description" content="Montuję shorty, robię plakaty i overlaye na stream, piszę teleturnieje i gry imprezowe.">
   <meta property="og:image" content="https://dzejkubinek.github.io/assets/work/bold-move.jpg">
-  <meta name="theme-color" content="#16132E">
+  <meta name="theme-color" content="#171b18">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#shorty">Przejdź do prac</a>
 
-  <header class="top">
-    <a class="brand" href="#start" data-name>Dzejkubinek</a>
-    <nav class="top-nav" aria-label="Sekcje">
+  <header class="hero" id="start">
+    <nav aria-label="Sekcje">
       <a href="#shorty">Shorty</a>
       <a href="#grafiki">Grafiki</a>
-      <a href="#aplikacje">Aplikacje</a>
-      <a class="btn btn-small" href="#kontakt">Napisz</a>
+      <a href="#gry">Gry</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
+    <h1 aria-label="Dzejkubinek" data-name></h1>
+    <div class="hero-text">
+      <p>Montuję shorty, robię plakaty i overlaye na stream. Piszę też teleturnieje i gry na imprezy.</p>
+      <a class="btn" href="#kontakt">Zleć mi coś</a>
+    </div>
+    <div class="wall"><div class="wall-in" data-wall></div></div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section id="start" class="hero" data-clip="Start">
-      <div class="hero-copy">
-        <h1 class="stretch" aria-label="Shorty, które ogląda się do końca.">
-          <span>Shorty,</span> <span>które</span> <span>ogląda</span> <span>się</span> <span>do&nbsp;końca.</span>
-        </h1>
-        <p class="lead">Montuję pionowe filmy na TikToka, Reels i YouTube Shorts. Robię grafiki i overlaye na stream, a kiedy trzeba rozkręcić imprezę albo event, piszę szybkie aplikacje: teleturnieje, quizy i gry dla znajomych.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#kontakt">Zamów montaż</a>
-          <a class="btn btn-ghost" href="#shorty">Zobacz prace</a>
-        </div>
-        <ul class="hero-tracks" aria-label="Czym się zajmuję">
-          <li style="--c: var(--v1)">Montaż shortów</li>
-          <li style="--c: var(--v2)">Grafiki i overlaye</li>
-          <li style="--c: var(--v3)">Aplikacje do zabawy</li>
-        </ul>
-      </div>
-      <div class="hero-phone">
-        <div class="phone" data-hero-phone></div>
-        <span class="phone-hint">Kliknij, żeby włączyć dźwięk</span>
-      </div>
-    </section>
-
-    <!-- SHORTS -->
-    <section id="shorty" class="block" data-clip="Shorty" style="--c: var(--v1)">
-      <div class="block-head">
-        <h2>Montaż shortów</h2>
-        <p>Pierwsze dwie sekundy decydują, czy ktoś przewinie dalej. Dlatego każdy short zaczynam od mocnego otwarcia, tnę w rytm i dokładam napisy, które da się czytać bez dźwięku.</p>
+    <section id="shorty" class="shorty">
+      <div class="head">
+        <h2>Shorty</h2>
+        <p>Z Twojego nagrania albo od zera ze stocków. Kliknij film, żeby włączyć dźwięk.</p>
       </div>
       <div class="reel" data-shorts></div>
-      <ul class="offer">
-        <li><strong>Z Twojego nagrania</strong><span>Podcast, vlog, stream albo gadająca głowa pocięte na kilka shortów.</span></li>
-        <li><strong>Ze stocków</strong><span>Nie masz materiału? Składam film z ujęć stockowych pod Twój tekst albo lektora.</span></li>
-        <li><strong>Napisy i efekty</strong><span>Animowane napisy, zoomy, dźwięki, przejścia i kolor w stylu Twojego kanału.</span></li>
-      </ul>
     </section>
 
-    <!-- GRAPHICS -->
-    <section id="grafiki" class="block" data-clip="Grafiki" style="--c: var(--v2)">
-      <div class="block-head">
-        <h2>Grafiki, edity i overlaye</h2>
-        <p>Plakaty, okładki, pakiety na stream i animowane czołówki. Kliknij pracę, żeby zobaczyć ją w dużym rozmiarze.</p>
+    <section id="grafiki" class="grafiki">
+      <div class="head">
+        <h2>Grafiki</h2>
+        <p>Plakaty, okładki, overlaye i czołówki. Kliknij, żeby powiększyć.</p>
       </div>
-      <div class="works" data-works></div>
+      <div class="gallery" data-works></div>
     </section>
 
-    <!-- APPS -->
-    <section id="aplikacje" class="block" data-clip="Aplikacje" style="--c: var(--v3)">
-      <div class="block-head">
-        <h2>Aplikacje do zabawy</h2>
-        <p>Teleturniej na urodziny, quiz na stream, gra na integrację firmy. Robię je szybko, w przeglądarce, z panelem dla prowadzącego. Goście grają na swoich telefonach i nie muszą niczego instalować.</p>
+    <section id="gry" class="gry">
+      <div class="head">
+        <h2>Gry i teleturnieje</h2>
+        <p>Na urodziny, na stream, na wieczór ze znajomymi. Ty prowadzisz z panelu, reszta gra.</p>
       </div>
-
-      <div class="apps-grid">
-        <div class="quiz" data-quiz aria-live="polite">
-          <div class="quiz-bar">
-            <span class="quiz-title">Mini teleturniej</span>
-            <span class="quiz-score" data-quiz-score>0 pkt</span>
-          </div>
+      <img class="board" src="assets/work/teleturniej-plansza.jpg" width="1571" height="849" loading="lazy" alt="Plansza teleturnieju: pięć kategorii po pięć pytań i wyniki dwóch drużyn">
+      <div class="play">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>Zagraj</span><span data-quiz-score>0 pkt</span></div>
           <div class="quiz-timer"><span data-quiz-timer></span></div>
-          <div class="quiz-body" data-quiz-body></div>
+          <div class="quiz-body" data-quiz-body aria-live="polite"></div>
         </div>
-        <div class="apps-list" data-apps></div>
+        <div class="apps" data-apps></div>
       </div>
-
-      <ul class="offer">
-        <li><strong>Teleturnieje i quizy</strong><span>Pytania, punkty, czas na odpowiedź, tablica wyników na dużym ekranie.</span></li>
-        <li><strong>Gry imprezowe</strong><span>Kalambury, „Kim jestem?”, głosowania i nagrody. Dołączanie z telefonu przez kod QR.</span></li>
-        <li><strong>Pod Twój event</strong><span>Twoje logo, kolory i pytania.</span></li>
-      </ul>
     </section>
 
-    <!-- PROCESS -->
-    <section id="proces" class="block" data-clip="Jak pracuję" style="--c: var(--pink)">
-      <div class="block-head">
-        <h2>Jak to wygląda</h2>
-      </div>
-      <ol class="steps">
-        <li><strong>Piszesz, co potrzebujesz</strong><span>Link do materiału, przykład stylu, który Ci się podoba, i termin.</span></li>
-        <li><strong>Ustalamy szczegóły i cenę</strong><span>Mówię wprost, ile to potrwa i ile kosztuje. Bez niespodzianek.</span></li>
-        <li><strong>Dostajesz pierwszą wersję</strong><span>Oglądasz i zaznaczasz, co zmienić.</span></li>
-        <li><strong>Poprawki i gotowe pliki</strong><span>Wprowadzam uwagi i wysyłam pliki gotowe do wrzucenia.</span></li>
-      </ol>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="kontakt" class="contact" data-clip="Kontakt">
-      <h2 class="stretch-hover">Masz materiał albo pomysł na grę?</h2>
-      <p>Napisz, co chcesz zrobić. Odpowiem z wyceną i terminem.</p>
-      <div class="contact-links" data-contact></div>
+    <section id="kontakt" class="kontakt">
+      <h2>Zleć mi coś</h2>
+      <p>Napisz, co mam zrobić i na kiedy. Jeśli masz materiał albo przykład stylu, wrzuć link. Odpiszę z ceną.</p>
+      <div class="links" data-contact></div>
     </section>
   </main>
-
-  <footer class="foot">
-    <span>© <span data-year></span> <span data-name>Dzejkubinek</span></span>
-    <a href="#start">Wróć na górę</a>
-  </footer>
-
-  <!-- Timeline nav: one clip per section, playhead follows scroll -->
-  <nav class="timeline" aria-label="Oś czasu strony">
-    <span class="tc" data-tc>00:00:00:00</span>
-    <div class="track" data-track>
-      <div class="playhead" data-playhead></div>
-    </div>
-  </nav>
 
   <dialog class="lightbox" data-lightbox aria-label="Podgląd pracy">
     <div class="lightbox-media" data-lb-media></div>

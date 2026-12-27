@@ -18,9 +18,11 @@ Prawie wszystko jest w jednym pliku: [`js/content.js`](js/content.js).
 | E-mail, Discord, Instagram, TikTok, YouTube | `contact` (puste pole = przycisk się nie pokazuje) |
 | Shorty | `shorts` |
 | Grafiki, edity, overlaye | `works` |
-| Aplikacje | `apps` |
+| Gry i aplikacje | `apps` |
+| Pytania w quizie | `quiz` |
+| Pasek prac pod nickiem | `wall` |
 
-Teksty sekcji (nagłówki, opisy usług, kroki współpracy) są w [`index.html`](index.html).
+Teksty sekcji są w [`index.html`](index.html).
 
 ## Dodawanie shorta
 
@@ -31,14 +33,12 @@ ffmpeg -i "WEJSCIE.mp4" -vf "scale=720:1280:flags=lanczos" -c:v libx264 -preset 
 ffmpeg -ss 2 -i "WEJSCIE.mp4" -frames:v 1 -vf scale=720:-2 -q:v 4 assets/img/nazwa.jpg
 ```
 
-Potem dopisz wpis w `shorts` w `content.js`. Pierwszy short z listy gra też w telefonie na samej górze strony.
+Potem dopisz wpis w `shorts` w `content.js`.
 
 ## Dodawanie grafik i overlayów
 
 1. Wrzuć pliki do `assets/work/` (najlepiej jpg do 1600 px, albo krótkie zapętlone mp4). Opcjonalnie mniejszy podgląd do `assets/work/thumb/`.
-2. Dopisz je w `works`, np. `{ title: "Overlay na stream", kind: "Overlay", file: "assets/work/overlay-01.jpg", thumb: "assets/work/thumb/overlay-01.jpg" }`.
-
-Dopóki lista `works` jest pusta, sekcja pokazuje kafelki z rodzajami grafik, które robisz.
+2. Dopisz je w `works`, np. `{ title: "Overlay na stream", file: "assets/work/overlay-01.jpg", thumb: "assets/work/thumb/overlay-01.jpg", w: 700, h: 394 }` (w i h to rozmiar podglądu).
 
 ## Podgląd lokalnie
 

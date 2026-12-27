@@ -2,15 +2,15 @@
 
 Cel: portfolio na GitHub Pages, które sprzedaje usługi: montaż shortów, grafiki i overlaye, aplikacje do zabawy.
 
-Postęp: 13/17 (76%)
+Postęp: 14/18 (78%)
 
 ## Strona
-- [x] Hero z shortem w ramce telefonu i animowanym nagłówkiem
-- [x] Nawigacja w formie osi czasu z montażu (playhead za przewijaniem)
-- [x] Sekcja shortów z odtwarzaczem (autoplay bez dźwięku, klik = dźwięk)
-- [x] Sekcja grafik czytana z `content.js` (kafelki zastępcze, gdy pusta)
-- [x] Sekcja aplikacji z grywalnym mini teleturniejem
-- [x] Kroki współpracy i kontakt
+- [x] Wygląd oparty na własnych pracach: tło z overlaya, duży nick, czerwień z „Bold Move”
+- [x] Pasek prac pod nickiem, który jedzie razem z przewijaniem
+- [x] Shorty (autoplay bez dźwięku, klik = dźwięk), na telefonie przesuwane palcem
+- [x] Galeria grafik z rozwijaniem plakatów i powiększaniem
+- [x] Gry: plansza teleturnieju i grywalny quiz
+- [x] Kontakt
 - [x] Widok na telefonie, obsługa klawiatury, reduced motion
 
 ## Treści
@@ -18,6 +18,7 @@ Postęp: 13/17 (76%)
 - [x] Aesthetic (old costume, level four, it's the phone) i Back to Earth
 - [ ] Uzupełnić kontakt w `js/content.js` (e-mail, Discord, Instagram, TikTok)
 - [x] Galeria: 20 grafik z `Obrazy/EDITS` i `STREAM OVERLAYS`, z powiększaniem
+- [x] Nick na overlayu zamazany
 - [x] Czołówka „Złotych ETP-ek” bez klipów i zdjęć
 - [ ] Dodać więcej shortów (np. Finał test, Cinematic Guru)
 - [x] ETP Games (teleturnieje) w sekcji aplikacji
