@@ -83,16 +83,46 @@
   /* ---------------- graphics ---------------- */
   const works = $("[data-works]");
   if ((P.works || []).length) {
-    P.works.forEach((w) => {
-      const isVideo = /\.(mp4|webm)$/i.test(w.file);
-      const media = isVideo
-        ? el("video", { src: w.file, muted: "", loop: "", playsinline: "", autoplay: "", "aria-label": w.title })
-        : el("img", { src: w.file, alt: w.title, loading: "lazy" });
-      if (isVideo) media.muted = true;
-      works.append(el("figure", { class: "work" }, [
+    const isVideo = (w) => /\.(mp4|webm)$/i.test(w.file);
+    const makeVideo = (w) => {
+      const v = el("video", { src: w.file, poster: w.thumb || "", loop: "", playsinline: "", preload: "metadata", "aria-label": w.title });
+      v.muted = true;
+      return v;
+    };
+    const box = $("[data-lightbox]");
+    const boxMedia = $("[data-lb-media]");
+    let current = 0;
+    const show = (i) => {
+      current = (i + P.works.length) % P.works.length;
+      const w = P.works[current];
+      const media = isVideo(w) ? makeVideo(w) : el("img", { src: w.file, alt: w.title });
+      if (isVideo(w)) media.controls = true;
+      boxMedia.replaceChildren(media);
+      if (isVideo(w) && !reduceMotion) media.play().catch(() => {});
+      $("[data-lb-title]").textContent = w.title;
+      if (!box.open) box.showModal();
+    };
+    $("[data-lb-prev]").addEventListener("click", () => show(current - 1));
+    $("[data-lb-next]").addEventListener("click", () => show(current + 1));
+    $("[data-lb-close]").addEventListener("click", () => box.close());
+    box.addEventListener("click", (e) => { if (e.target === box || e.target === boxMedia) box.close(); });
+    box.addEventListener("close", () => boxMedia.replaceChildren());
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    works.classList.add("works-gallery");
+    P.works.forEach((w, i) => {
+      const media = isVideo(w) ? makeVideo(w) : el("img", { src: w.thumb || w.file, alt: "", loading: "lazy" });
+      if (w.w && w.h) media.style.aspectRatio = `${w.w} / ${w.h}`;
+      if (isVideo(w)) io.observe(media);
+      const b = el("button", { class: "work", type: "button", "aria-label": "Powiększ: " + w.title }, [
         media,
-        el("figcaption", {}, [document.createTextNode(w.title), w.kind ? el("span", { text: w.kind }) : null]),
-      ]));
+        el("span", { class: "work-cap" }, [el("strong", { text: w.title }), w.kind ? el("span", { text: w.kind }) : null]),
+      ]);
+      b.addEventListener("click", () => show(i));
+      works.append(b);
     });
   } else {
     // No files yet: show what kinds of graphics are on offer instead of empty boxes.
@@ -110,6 +140,7 @@
   /* ---------------- apps ---------------- */
   const apps = $("[data-apps]");
   (P.apps || []).forEach((a) => apps.append(el("article", { class: "app" }, [
+    a.image ? el("img", { src: a.image, alt: "Plansza z gry " + a.title, loading: "lazy" }) : null,
     el("span", { class: "kind", text: a.kind }),
     el("h3", { text: a.title }),
     el("p", { text: a.text }),
@@ -252,5 +283,6 @@
   layoutClips(); onScroll();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { layoutClips(); onScroll(); });
-  addEventListener("load", () => { layoutClips(); onScroll(); });
+  // Section heights change when fonts and images arrive.
+  new ResizeObserver(() => { layoutClips(); onScroll(); }).observe(document.body);
 })();

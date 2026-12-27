@@ -1,6 +1,6 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Portfolio · Dzej Dzej
+# Portfolio Dzejkubinek
 
 Strona portfolio na GitHub Pages: montaż shortów, grafiki i overlaye, aplikacje do zabawy (teleturnieje, gry imprezowe).
 
@@ -35,8 +35,8 @@ Potem dopisz wpis w `shorts` w `content.js`. Pierwszy short z listy gra też w t
 
 ## Dodawanie grafik i overlayów
 
-1. Wrzuć pliki do `assets/work/` (jpg, png, webp, gif albo krótkie zapętlone mp4).
-2. Dopisz je w `works`, np. `{ title: "Overlay na stream", file: "assets/work/overlay-01.png", kind: "Overlay" }`.
+1. Wrzuć pliki do `assets/work/` (najlepiej jpg do 1600 px, albo krótkie zapętlone mp4). Opcjonalnie mniejszy podgląd do `assets/work/thumb/`.
+2. Dopisz je w `works`, np. `{ title: "Overlay na stream", kind: "Overlay", file: "assets/work/overlay-01.jpg", thumb: "assets/work/thumb/overlay-01.jpg" }`.
 
 Dopóki lista `works` jest pusta, sekcja pokazuje kafelki z rodzajami grafik, które robisz.
 

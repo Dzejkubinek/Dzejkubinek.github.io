@@ -4,7 +4,7 @@
 // =============================================================
 
 window.PORTFOLIO = {
-  name: "Dzej Dzej",
+  name: "Dzejkubinek",
 
   // Contact links. Leave a value empty ("") to hide that button.
   contact: {
@@ -65,13 +65,40 @@ window.PORTFOLIO = {
 
   // Graphics, edits and overlays. Put images (jpg/png/webp/gif) or short
   // looping mp4 files in assets/work and add one entry per file.
-  // Example:
-  //   { title: "Overlay na stream", file: "assets/work/overlay-01.png", kind: "Overlay" },
-  //   { title: "Animowany alert",   file: "assets/work/alert.mp4",      kind: "Animacja" },
-  works: [],
+  // thumb (smaller preview) and w/h (thumb size, stops the page jumping) are optional.
+  works: [
+    { title: "Złote ETP-ki, czołówka gali", kind: "Animacja", file: "assets/work/zlote-etpki.mp4", thumb: "assets/work/thumb/zlote-etpki.jpg", w: 1280, h: 720 },
+    { title: "Bold Move", kind: "Plakat", file: "assets/work/bold-move.jpg", thumb: "assets/work/thumb/bold-move.jpg", w: 700, h: 700 },
+    { title: "Pakiet na stream", kind: "Overlay", file: "assets/work/stream-overlay.jpg", thumb: "assets/work/thumb/stream-overlay.jpg", w: 700, h: 876 },
+    { title: "Between Banks", kind: "Plakat", file: "assets/work/between-banks.jpg", thumb: "assets/work/thumb/between-banks.jpg", w: 700, h: 526 },
+    { title: "Silence", kind: "Plakat", file: "assets/work/silence.jpg", thumb: "assets/work/thumb/silence.jpg", w: 700, h: 876 },
+    { title: "Hard Focus", kind: "Okładka płyty", file: "assets/work/hard-focus.jpg", thumb: "assets/work/thumb/hard-focus.jpg", w: 700, h: 700 },
+    { title: "Grande", kind: "Edit", file: "assets/work/grande.jpg", thumb: "assets/work/thumb/grande.jpg", w: 700, h: 570 },
+    { title: "Open Your Mind", kind: "Plakat", file: "assets/work/open-your-mind.jpg", thumb: "assets/work/thumb/open-your-mind.jpg", w: 700, h: 526 },
+    { title: "Clarity Lens", kind: "Plakat", file: "assets/work/clarity-lens.jpg", thumb: "assets/work/thumb/clarity-lens.jpg", w: 700, h: 876 },
+    { title: "Stellar", kind: "Okładka książki", file: "assets/work/stellar.jpg", thumb: "assets/work/thumb/stellar.jpg", w: 700, h: 700 },
+    { title: "Kroqiet, ekran startowy", kind: "Overlay", file: "assets/work/kroqiet.jpg", thumb: "assets/work/thumb/kroqiet.jpg", w: 700, h: 394 },
+    { title: "Run", kind: "Plakat", file: "assets/work/run.jpg", thumb: "assets/work/thumb/run.jpg", w: 700, h: 700 },
+    { title: "Hope", kind: "Plakat", file: "assets/work/hope.jpg", thumb: "assets/work/thumb/hope.jpg", w: 700, h: 900 },
+    { title: "Louise", kind: "Plakat", file: "assets/work/louise.jpg", thumb: "assets/work/thumb/louise.jpg", w: 700, h: 700 },
+    { title: "Love or Feeling", kind: "Okładka", file: "assets/work/love-or-feeling.jpg", thumb: "assets/work/thumb/love-or-feeling.jpg", w: 700, h: 526 },
+    { title: "Premiere", kind: "Okładka", file: "assets/work/premiere.jpg", thumb: "assets/work/thumb/premiere.jpg", w: 700, h: 876 },
+    { title: "Spaceman", kind: "Plakat", file: "assets/work/spaceman.jpg", thumb: "assets/work/thumb/spaceman.jpg", w: 700, h: 700 },
+    { title: "Paris", kind: "Plakat", file: "assets/work/paris.jpg", thumb: "assets/work/thumb/paris.jpg", w: 700, h: 876 },
+    { title: "Flower", kind: "Okładka", file: "assets/work/flower.jpg", thumb: "assets/work/thumb/flower.jpg", w: 700, h: 700 },
+    { title: "Death Nature", kind: "Okładka", file: "assets/work/death-nature.jpg", thumb: "assets/work/thumb/death-nature.jpg", w: 700, h: 448 },
+    { title: "Japan", kind: "Okładka", file: "assets/work/japan.jpg", thumb: "assets/work/thumb/japan.jpg", w: 700, h: 700 },
+  ],
 
   // Fun apps you built.
   apps: [
+    {
+      title: "ETP Games",
+      kind: "Teleturnieje na stream",
+      image: "assets/work/thumb/teleturniej-plansza.jpg",
+      text: "Zestaw teleturniejów do prowadzenia na żywo: siatka pytań dla dwóch drużyn, quiz ABCD, pojedynki na czas, zgadywanie melodii. Prowadzący klika w panelu, a widzowie widzą planszę w OBS.",
+      points: ["Panel prowadzącego", "Nakładki do OBS", "Własne pytania"],
+    },
     {
       title: "Czółko · ETP",
       kind: "Gra imprezowa",
