@@ -84,8 +84,7 @@
 
   /* ---------- shorts ---------- */
   const players = [];
-  const reel = $("[data-shorts]");
-  P.shorts.forEach((s) => {
+  const addFilm = (s, host) => {
     const video = makeVideo(s.video, s.poster, s.title);
     const btn = el("button", { type: "button", text: t("Włącz dźwięk") });
     const wrap = el("div", { class: "player" }, [video, btn]);
@@ -102,8 +101,26 @@
     });
     players.push(loud);
     inView.observe(video);
-    reel.append(el("article", { class: "short", id: "short-" + s.video.split("/").pop().replace(/\.\w+$/, "") }, [wrap, el("h3", { text: s.title }), el("p", { text: s.note })]));
-  });
+    host.append(el("article", { class: "short", id: "short-" + s.video.split("/").pop().replace(/\.\w+$/, "") }, [wrap, el("h3", { text: s.title }), el("p", { text: s.note })]));
+  };
+  const reel = $("[data-shorts]");
+  const narrow = matchMedia("(max-width: 760px)");
+  const feature = $("[data-feature]");
+  addFilm(P.feature, feature);
+  // The stacked version is a separate file, so swap it when the screen turns narrow.
+  const fitFeature = () => {
+    const v = $("video", feature);
+    const f = P.feature;
+    v.pause();
+    v.poster = narrow.matches ? f.phonePoster : f.poster;
+    v.src = narrow.matches ? f.phone : f.video;
+    inView.unobserve(v);
+    inView.observe(v);
+  };
+  if (narrow.matches) fitFeature();
+  narrow.addEventListener("change", fitFeature);
+  P.wide.forEach((s) => addFilm(s, $("[data-wide]")));
+  P.shorts.forEach((s) => addFilm(s, reel));
 
   /* ---------- hero wall, slides with the scroll ---------- */
   const wall = $("[data-wall]");

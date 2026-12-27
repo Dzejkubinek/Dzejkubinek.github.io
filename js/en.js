@@ -2,6 +2,17 @@
 // After changing a Polish text, change its key here too, otherwise /en/ shows it in Polish.
 
 window.TRANSLATION = {
+  // films
+  "Przed i po": "Before and after",
+  "To samo ujęcie trzy razy: surowe nagranie, praca na osi czasu i gotowy film.":
+    "The same shot three times: raw footage, the timeline at work and the finished film.",
+  "Płaska mapa wyrasta w górę 3D, a trasa prowadzi na sam szczyt.": "A flat map rises into a 3D mountain and the trail leads right to the top.",
+  "Jeden surowy kadr rozłożony na cięcie, kolor, ruch i dźwięk.": "One raw frame taken apart into cut, colour, motion and sound.",
+  "Co dzieje się na świecie, kiedy to oglądasz. Liczniki biegną razem z filmem.":
+    "What happens in the world while you watch. The counters run along with the film.",
+  "Cały dzień opowiedziany kołami: oko, kawa, zegarek, winyl, księżyc.": "A whole day told in circles: an eye, coffee, a watch, vinyl, the moon.",
+  "Trening bokserski w czerni i czerwieni, zmontowany w rytm uderzeń.": "Boxing training in black and red, cut to the rhythm of the punches.",
+
   // shorts
   "Wywiad z Helen Sharman, pierwszą Brytyjką w kosmosie. Do jej opowieści dorobiłem animacje lądowania i przeciążeń.":
     "An interview with Helen Sharman, the first British person in space. I animated the landing and the G-forces to go with her story.",

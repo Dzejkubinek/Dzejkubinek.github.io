@@ -14,10 +14,29 @@ window.PORTFOLIO = {
   },
 
   // The strip under the name. Each entry is part of a file name from shorts or works.
-  wall: ["back_to_earth", "bold-move", "old_costume", "silence", "11000_metres", "clarity-lens", "level_four", "grande", "coffee", "run"],
+  wall: ["a_day_in_circles", "bold-move", "again", "grande", "back_to_earth", "silence", "11000_metres", "clarity-lens", "level_four", "coffee", "run"],
 
-  // Vertical videos. See README for the ffmpeg command.
+  // The big before/after film on top. phone is a stacked version for narrow screens.
+  feature: { title: "Przed i po", video: "assets/video/side_by_side.mp4", poster: "assets/img/side_by_side.jpg",
+    phone: "assets/video/side_by_side_phone.mp4", phonePoster: "assets/img/side_by_side_phone.jpg",
+    note: "To samo ujęcie trzy razy: surowe nagranie, praca na osi czasu i gotowy film." },
+
+  // Horizontal 16:9 films. The first one is shown bigger.
+  wide: [
+    { title: "Higher", video: "assets/video/higher.mp4", poster: "assets/img/higher.jpg",
+      note: "Płaska mapa wyrasta w górę 3D, a trasa prowadzi na sam szczyt." },
+    { title: "A frame, taken apart", video: "assets/video/a_frame_taken_apart.mp4", poster: "assets/img/a_frame_taken_apart.jpg",
+      note: "Jeden surowy kadr rozłożony na cięcie, kolor, ruch i dźwięk." },
+    { title: "While you watch", video: "assets/video/while_you_watch.mp4", poster: "assets/img/while_you_watch.jpg",
+      note: "Co dzieje się na świecie, kiedy to oglądasz. Liczniki biegną razem z filmem." },
+  ],
+
+  // Vertical 9:16 videos.
   shorts: [
+    { title: "A day, in circles", video: "assets/video/a_day_in_circles.mp4", poster: "assets/img/a_day_in_circles.jpg",
+      note: "Cały dzień opowiedziany kołami: oko, kawa, zegarek, winyl, księżyc." },
+    { title: "Again", video: "assets/video/again.mp4", poster: "assets/img/again.jpg",
+      note: "Trening bokserski w czerni i czerwieni, zmontowany w rytm uderzeń." },
     { title: "Back to Earth", video: "assets/video/back_to_earth.mp4", poster: "assets/img/back_to_earth.jpg",
       note: "Wywiad z Helen Sharman, pierwszą Brytyjką w kosmosie. Do jej opowieści dorobiłem animacje lądowania i przeciążeń." },
     { title: "Your old costume", video: "assets/video/aesthetic_01_old_costume.mp4", poster: "assets/img/aesthetic_01_old_costume.jpg",

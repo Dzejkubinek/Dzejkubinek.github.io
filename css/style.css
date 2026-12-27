@@ -52,8 +52,13 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .head p { max-width: 26em; padding-bottom: .4em; font-size: 1.125rem; }
 
 /* ---------- shorts ---------- */
-.reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) clamp(12px, 2.4vw, 36px); }
-.short:nth-child(3n + 2) { translate: 0 clamp(30px, 5vw, 80px); }
+.reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) clamp(12px, 2vw, 28px); }
+.reel .short:nth-child(even) { translate: 0 clamp(30px, 5vw, 80px); }
+.feature .player { aspect-ratio: 12 / 5; }
+.feature, .widescreen { margin-bottom: clamp(36px, 5vw, 80px); }
+.widescreen { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto 1fr; gap: clamp(20px, 2.4vw, 36px) clamp(12px, 2vw, 28px); }
+.widescreen .player { aspect-ratio: 16 / 9; }
+.widescreen .short:first-child { grid-row: span 2; }
 .shorty { padding-bottom: clamp(110px, 13vw, 220px); }
 .short h3 { margin-top: 16px; font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 800; }
 .short p { margin-top: 8px; max-width: 34em; color: #c3bcab; font-size: 1rem; }
@@ -171,7 +176,10 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
   /* Shorts swipe sideways, like the apps they are made for. */
   .reel { display: flex; gap: 12px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); scrollbar-width: none; }
   .short { flex: 0 0 74vw; scroll-snap-align: start; }
-  .short:nth-child(3n + 2) { translate: none; }
+  .reel .short:nth-child(even) { translate: none; }
+  .feature .player { aspect-ratio: 8 / 15; }
+  .widescreen { display: flex; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); scrollbar-width: none; }
+  .widescreen .short { flex-basis: 86vw; }
   .shorty { padding-bottom: 72px; }
   .gallery { columns: 2; column-gap: 8px; }
   .work { margin-bottom: 8px; }
