@@ -3,41 +3,32 @@
 
 window.TRANSLATION = {
   // films
-  "Przed i po": "Before and after",
-  "To samo ujęcie trzy razy: surowe nagranie, praca na osi czasu i gotowy film.":
-    "The same shot three times: raw footage, the timeline at work and the finished film.",
-  "Płaska mapa wyrasta w górę 3D, a trasa prowadzi na sam szczyt.": "A flat map rises into a 3D mountain and the trail leads right to the top.",
-  "Jeden surowy kadr rozłożony na cięcie, kolor, ruch i dźwięk.": "One raw frame taken apart into cut, colour, motion and sound.",
-  "Co dzieje się na świecie, kiedy to oglądasz. Liczniki biegną razem z filmem.":
-    "What happens in the world while you watch. The counters run along with the film.",
-  "Cały dzień opowiedziany kołami: oko, kawa, zegarek, winyl, księżyc.": "A whole day told in circles: an eye, coffee, a watch, vinyl, the moon.",
-  "Trening bokserski w czerni i czerwieni, zmontowany w rytm uderzeń.": "Boxing training in black and red, cut to the rhythm of the punches.",
-
-  // shorts
-  "Wywiad z Helen Sharman, pierwszą Brytyjką w kosmosie. Do jej opowieści dorobiłem animacje lądowania i przeciążeń.":
-    "An interview with Helen Sharman, the first British person in space. I animated the landing and the G-forces to go with her story.",
-  "Gadająca głowa pocięta kolażem: papier, wycinanki, odręczne dopiski.":
-    "A talking head cut up with collage: paper, cut-outs, handwritten notes.",
-  "Fragment rozmowy z prostymi animacjami i jedną paletą kolorów.":
-    "A piece of a conversation with simple animations and a single colour palette.",
-  "Podcast, w którym każda myśl dostała swój rysunek.": "A podcast where every thought gets its own drawing.",
   "11 000 metrów w dół": "11,000 metres down",
-  "Same stocki i licznik głębokości, który schodzi razem z widzem.":
-    "Nothing but stock footage and a depth counter that sinks along with the viewer.",
-  "Kawa w makro i duże napisy.": "Macro coffee shots and big type.",
+  "Intro, reklama albo zapowiedź w 3D. Nie musisz nic nagrywać, wystarczy pomysł.":
+    "A 3D intro, ad or teaser. You don't need to film anything, an idea is enough.",
+  "Tyle da się zrobić z jednego zwykłego ujęcia: cięcie, kolor, animacja i dźwięk.":
+    "This is what one ordinary shot can become with cutting, colour, animation and sound.",
+  "Masz liczby, wyniki albo raport? Zamienię je w film, który łatwo zrozumieć.":
+    "Got numbers, results or a report? I'll turn them into a video that's easy to follow.",
+  "Animowany spot dla marki, produktu albo wydarzenia, od pomysłu do gotowego pliku.":
+    "An animated spot for a brand, product or event, from the idea to the finished file.",
+  "Mocny, szybki klip dla trenera, klubu albo marki sportowej.":
+    "A bold, fast clip for a coach, a club or a sports brand.",
+  "Masz długi wywiad? Wybiorę najlepszy fragment i pokażę na ekranie to, o czym mowa.":
+    "Got a long interview? I'll pick the best part and show on screen what it's about.",
+  "Mówisz do kamery? Dodam napisy i grafiki, żeby na ekranie ciągle coś się działo.":
+    "Do you talk to the camera? I'll add captions and graphics so there's always something happening on screen.",
+  "Z odcinka podcastu zrobię shorty w kolorach Twojej marki.":
+    "I'll turn your podcast episode into shorts in your brand colours.",
+  "Uczysz albo doradzasz? Trudny temat rozrysuję prostymi animacjami.":
+    "Do you teach or advise? I'll explain a hard topic with simple animations.",
+  "Nie masz własnych nagrań? Zrobię cały film ze stocków.":
+    "No footage of your own? I'll build the whole video from stock clips.",
+  "Krótka reklama dla kawiarni, restauracji albo sklepu.":
+    "A short ad for a café, a restaurant or a shop.",
 
   // graphics
   "Pakiet na stream": "Stream package",
-  "animowana czołówka": "animated opener",
-  "plakat": "poster",
-  "overlay, ekrany i panele": "overlay, screens and panels",
-  "plakat w dwóch wersjach": "poster in two versions",
-  "okładka płyty": "record cover",
-  "okładka książki": "book cover",
-  "plakat, wizualizacja na przystanku": "poster, bus stop mockup",
-  "okładka": "cover",
-  "okładka magazynu": "magazine cover",
-  "grafika w dwóch wersjach": "artwork in two versions",
 
   // game shows
   "Ankieta drużynowa": "Team survey",

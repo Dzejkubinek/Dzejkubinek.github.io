@@ -69,7 +69,7 @@
     const media = isVideo(w.file) ? makeVideo(w.file, w.thumb, w.title) : el("img", { src: w.file, alt: w.title });
     boxMedia.replaceChildren(media);
     if (isVideo(w.file)) { media.controls = true; if (!calm) media.play().catch(() => {}); }
-    $("[data-lb-title]").textContent = w.kind ? `${w.title}, ${w.kind}` : w.title;
+    $("[data-lb-title]").textContent = w.title;
     if (!box.open) box.showModal();
   };
   $("[data-lb-prev]").onclick = () => show(current - 1);
@@ -166,7 +166,7 @@
     const media = isVideo(w.file) ? makeVideo(w.file, w.thumb, w.title) : el("img", { src: w.thumb || w.file, alt: "", loading: "lazy" });
     if (w.w) media.style.aspectRatio = `${w.w} / ${w.h}`;
     if (isVideo(w.file)) inView.observe(media);
-    const b = el("button", { class: "work", type: "button", "aria-label": t("Powiększ: ") + w.title }, [media, w.kind && el("span", { class: "work-cap" }, [el("b", { text: w.title }), el("span", { text: w.kind })])]);
+    const b = el("button", { class: "work", type: "button", "aria-label": t("Powiększ: ") + w.title }, media);
     b.onclick = () => show(i, P.works);
     if (!calm) { b.classList.add("is-rolled"); unroll.observe(b); }
     gallery.append(b);
