@@ -44,9 +44,11 @@
   const box = $("[data-lightbox]");
   const boxMedia = $("[data-lb-media]");
   let current = 0;
-  const show = (i) => {
-    current = (i + P.works.length) % P.works.length;
-    const w = P.works[current];
+  let list = P.works;
+  const show = (i, from = list) => {
+    list = from;
+    current = (i + list.length) % list.length;
+    const w = list[current];
     const media = isVideo(w.file) ? makeVideo(w.file, w.thumb, w.title) : el("img", { src: w.file, alt: w.title });
     boxMedia.replaceChildren(media);
     if (isVideo(w.file)) { media.controls = true; if (!calm) media.play().catch(() => {}); }
@@ -98,7 +100,7 @@
     media.style.aspectRatio = short >= 0 ? "9 / 16" : `${item.w} / ${item.h}`;
     if (short >= 0) inView.observe(media);
     const b = el("button", { type: "button", "aria-label": "Zobacz: " + item.title }, media);
-    b.onclick = () => (short >= 0 ? reel.children[short].scrollIntoView({ block: "center", inline: "start" }) : show(work));
+    b.onclick = () => (short >= 0 ? reel.children[short].scrollIntoView({ block: "center", inline: "start" }) : show(work, P.works));
     wall.append(b);
   });
   if (!calm) {
@@ -129,13 +131,24 @@
     if (w.w) media.style.aspectRatio = `${w.w} / ${w.h}`;
     if (isVideo(w.file)) inView.observe(media);
     const b = el("button", { class: "work", type: "button", "aria-label": "Powiększ: " + w.title }, media);
-    b.onclick = () => show(i);
+    b.onclick = () => show(i, P.works);
     if (!calm) { b.classList.add("is-rolled"); unroll.observe(b); }
     gallery.append(b);
   });
 
   /* ---------- games ---------- */
-  P.apps.forEach((a) => $("[data-apps]").append(el("article", { class: "app" }, [el("h3", { text: a.title }), el("p", { text: a.text })])));
+  P.apps.forEach((a) => {
+    const text = [el("h3", { text: a.title }), el("p", { text: a.text })];
+    if (!a.shots) return $("[data-apps]").append(el("article", { class: "app" }, text));
+    const shots = a.shots.map((s, i) => {
+      const b = el("button", { type: "button", "aria-label": "Powiększ: " + s.title }, el("img", { src: s.file, alt: "", width: s.w, height: s.h, loading: "lazy" }));
+      b.style.setProperty("--ratio", s.w / s.h);
+      if (s.h > s.w) b.className = "is-phone";
+      b.onclick = () => show(i, a.shots);
+      return b;
+    });
+    $("[data-showcase]").append(el("article", { class: "app showcase" }, [...text, el("div", { class: "shots" }, shots)]));
+  });
 
   const TIME = 12;
   const body = $("[data-quiz-body]");

@@ -95,6 +95,14 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .app h3 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 .app p { margin-top: 10px; max-width: 36em; }
 
+.showcase { margin-top: clamp(64px, 9vw, 130px); }
+.showcase h3 { font-size: clamp(3rem, 8vw, 7rem); }
+.showcase p { font-size: 1.125rem; }
+/* Flex shares follow each image's ratio, so every row has one common height. */
+.shots { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 40px); }
+.shots button { flex: var(--ratio) 1 calc(var(--ratio) * 30%); padding: 0; border: 0; background: #111412; cursor: zoom-in; }
+.shots img { width: 100%; height: auto; }
+
 /* ---------- contact ---------- */
 .kontakt { background: var(--red); color: #fff; }
 .kontakt p { max-width: 32em; margin: 26px 0 32px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
@@ -123,6 +131,9 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
   .gallery { columns: 2; column-gap: 8px; }
   .work { margin-bottom: 8px; }
   .play { grid-template-columns: minmax(0, 1fr); }
+  .shots { gap: 8px; }
+  .shots button { flex: 1 1 100%; }
+  .shots .is-phone { flex-basis: 40%; }
   .quiz-answers button { padding: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

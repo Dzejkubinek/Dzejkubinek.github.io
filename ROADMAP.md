@@ -2,7 +2,7 @@
 
 Cel: portfolio na GitHub Pages, które sprzedaje usługi: montaż shortów, grafiki i overlaye, aplikacje do zabawy.
 
-Postęp: 14/18 (78%)
+Postęp: 15/18 (83%)
 
 ## Strona
 - [x] Wygląd oparty na własnych pracach: tło z overlaya, duży nick, czerwień z „Bold Move”
@@ -22,7 +22,7 @@ Postęp: 14/18 (78%)
 - [x] Czołówka „Złotych ETP-ek” bez klipów i zdjęć
 - [ ] Dodać więcej shortów (np. Finał test, Cinematic Guru)
 - [x] ETP Games (teleturnieje) w sekcji aplikacji
-- [ ] Zrzuty ekranu z Czółka do sekcji aplikacji
+- [x] Zrzuty ekranu z Czółka w sekcji gier
 
 ## Publikacja
 - [x] Repo `Dzejkubinek.github.io` i GitHub Pages
