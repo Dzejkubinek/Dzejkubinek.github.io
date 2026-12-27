@@ -47,3 +47,5 @@ python -m http.server 8000
 ```
 
 i otwórz http://localhost:8000
+
+Po zmianie w `css/` albo `js/` podbij numer `?v=` w `index.html`, wtedy przeglądarki od razu pobiorą nową wersję.
