@@ -21,18 +21,6 @@ window.PORTFOLIO = {
     phone: "assets/video/side_by_side_phone.mp4", phonePoster: "assets/img/side_by_side_phone.jpg",
     note: "To samo ujęcie trzy razy: surowe nagranie, praca na osi czasu i gotowy film." },
 
-  // Vertical films where a line slides between the raw clip and the edit.
-  before: [
-    { title: "5,800 followers", video: "assets/video/before_after_5800_followers.mp4", poster: "assets/img/before_after_5800_followers.jpg",
-      note: "Rozmowa o liczbach, które widać na ekranie: wykresy, pliki banknotów, popcorn." },
-    { title: "Level four", video: "assets/video/before_after_level_four.mp4", poster: "assets/img/before_after_level_four.jpg",
-      note: "Podcast, w którym każda myśl dostała swój rysunek." },
-    { title: "It's the phone", video: "assets/video/before_after_its_the_phone.mp4", poster: "assets/img/before_after_its_the_phone.jpg",
-      note: "Fragment rozmowy z prostymi animacjami i jedną paletą kolorów." },
-    { title: "Your old costume", video: "assets/video/before_after_old_costume.mp4", poster: "assets/img/before_after_old_costume.jpg",
-      note: "Gadająca głowa pocięta kolażem: papier, wycinanki, odręczne dopiski." },
-  ],
-
   // Horizontal 16:9 films. The first one is shown bigger.
   wide: [
     { title: "Higher", video: "assets/video/higher.mp4", poster: "assets/img/higher.jpg",
@@ -51,6 +39,12 @@ window.PORTFOLIO = {
       note: "Trening bokserski w czerni i czerwieni, zmontowany w rytm uderzeń." },
     { title: "Back to Earth", video: "assets/video/back_to_earth.mp4", poster: "assets/img/back_to_earth.jpg",
       note: "Wywiad z Helen Sharman, pierwszą Brytyjką w kosmosie. Do jej opowieści dorobiłem animacje lądowania i przeciążeń." },
+    { title: "Your old costume", video: "assets/video/aesthetic_01_old_costume.mp4", poster: "assets/img/aesthetic_01_old_costume.jpg",
+      note: "Gadająca głowa pocięta kolażem: papier, wycinanki, odręczne dopiski." },
+    { title: "It's the phone", video: "assets/video/aesthetic_06_its_the_phone.mp4", poster: "assets/img/aesthetic_06_its_the_phone.jpg",
+      note: "Fragment rozmowy z prostymi animacjami i jedną paletą kolorów." },
+    { title: "Level four", video: "assets/video/aesthetic_05_level_four.mp4", poster: "assets/img/aesthetic_05_level_four.jpg",
+      note: "Podcast, w którym każda myśl dostała swój rysunek." },
     { title: "11 000 metrów w dół", video: "assets/video/stock_01_11000_metres_down.mp4", poster: "assets/img/stock_01_11000_metres_down.jpg",
       note: "Same stocki i licznik głębokości, który schodzi razem z widzem." },
     { title: "Slow hour coffee", video: "assets/video/stock_02_slow_hour_coffee.mp4", poster: "assets/img/stock_02_slow_hour_coffee.jpg",

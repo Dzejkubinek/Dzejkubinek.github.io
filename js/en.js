@@ -13,10 +13,6 @@ window.TRANSLATION = {
   "Cały dzień opowiedziany kołami: oko, kawa, zegarek, winyl, księżyc.": "A whole day told in circles: an eye, coffee, a watch, vinyl, the moon.",
   "Trening bokserski w czerni i czerwieni, zmontowany w rytm uderzeń.": "Boxing training in black and red, cut to the rhythm of the punches.",
 
-  // before and after
-  "Rozmowa o liczbach, które widać na ekranie: wykresy, pliki banknotów, popcorn.":
-    "A talk about numbers you can see on screen: charts, stacks of cash, popcorn.",
-
   // shorts
   "Wywiad z Helen Sharman, pierwszą Brytyjką w kosmosie. Do jej opowieści dorobiłem animacje lądowania i przeciążeń.":
     "An interview with Helen Sharman, the first British person in space. I animated the landing and the G-forces to go with her story.",

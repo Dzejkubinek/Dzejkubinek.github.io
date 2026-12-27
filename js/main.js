@@ -119,25 +119,22 @@
   };
   if (narrow.matches) fitFeature();
   narrow.addEventListener("change", fitFeature);
-  P.before.forEach((s) => addFilm(s, $("[data-before]")));
   P.wide.forEach((s) => addFilm(s, $("[data-wide]")));
   P.shorts.forEach((s) => addFilm(s, reel));
 
   /* ---------- hero wall, slides with the scroll ---------- */
   const wall = $("[data-wall]");
-  const films = [...P.before, ...P.shorts];
-  const filmNodes = [...$("[data-before]").children, ...reel.children];
   P.wall.forEach((id) => {
-    const short = films.findIndex((s) => s.video.includes(id));
+    const short = P.shorts.findIndex((s) => s.video.includes(id));
     const work = P.works.findIndex((w) => w.file.includes(id));
-    const item = short >= 0 ? films[short] : P.works[work];
+    const item = short >= 0 ? P.shorts[short] : P.works[work];
     const media = short >= 0
       ? makeVideo(item.video, item.poster, item.title)
       : el("img", { src: item.thumb, alt: "" });
     media.style.aspectRatio = short >= 0 ? "9 / 16" : `${item.w} / ${item.h}`;
     if (short >= 0) inView.observe(media);
     const b = el("button", { type: "button", "aria-label": t("Zobacz: ") + item.title }, media);
-    b.onclick = () => (short >= 0 ? filmNodes[short].scrollIntoView({ block: "center", inline: "start" }) : show(work, P.works));
+    b.onclick = () => (short >= 0 ? reel.children[short].scrollIntoView({ block: "center", inline: "start" }) : show(work, P.works));
     wall.append(b);
   });
   if (!calm) {
