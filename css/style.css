@@ -126,9 +126,11 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .tools dt { font-weight: 700; }
 .tools dd { margin: 0; }
 .prices { margin: 0; padding: 0; list-style: none; }
-.prices li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, .8fr); gap: 8px 40px; align-items: baseline; padding: 24px 0; border-top: 2px solid #3a403b; }
+.prices > li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, .8fr); gap: 8px 40px; align-items: baseline; padding: 24px 0; border-top: 2px solid #3a403b; }
 .prices h3 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
 .prices p { color: #c3bcab; }
+.prices ul { list-style: disc; margin: 10px 0 0; padding-left: 1.1em; }
+.prices ul li::marker { color: var(--sage); }
 .prices strong { font: 800 clamp(1.75rem, 2.8vw, 2.5rem)/1 var(--display); text-align: right; }
 .prices-note { max-width: 40em; padding-top: 28px; border-top: 2px solid #3a403b; font-size: 1.125rem; }
 .cennik .prices-note { max-width: none; }
@@ -155,7 +157,7 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 @media (max-width: 760px) {
   .hero nav .wide { display: none; }
   .omnie { grid-template-columns: minmax(0, 1fr); }
-  .prices li { grid-template-columns: minmax(0, 1fr); }
+  .prices > li { grid-template-columns: minmax(0, 1fr); }
   .prices strong { text-align: left; }
   .hero h1 { padding-top: .2em; }
   /* Shorts swipe sideways, like the apps they are made for. */
