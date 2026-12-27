@@ -12,7 +12,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--ink); color: var(--cream); font: 400 1.0625rem/1.5 var(--body); overflow-x: hidden; }
-img, video { display: block; max-width: 100%; }
+img, video { display: block; max-width: 100%; -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 a { color: inherit; }
 p { margin: 0; }
 h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 900; line-height: .86; text-transform: uppercase; }
@@ -139,6 +139,7 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .links { display: flex; flex-wrap: wrap; gap: 12px; }
 .links .btn { background: #fff; color: var(--ink); }
 .links .btn:hover { background: var(--ink); color: #fff; }
+.kontakt .rights { margin: 56px 0 0; font-size: 1rem; }
 .kontakt :focus-visible { outline-color: #fff; }
 
 /* ---------- lightbox ---------- */

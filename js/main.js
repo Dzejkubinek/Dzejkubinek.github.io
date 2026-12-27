@@ -22,8 +22,15 @@
   const makeVideo = (src, poster, label) => {
     const v = el("video", { src, poster: poster || "", loop: "", playsinline: "", preload: "none", "aria-label": label });
     v.muted = true;
+    v.setAttribute("controlslist", "nodownload noremoteplayback");
+    v.disablePictureInPicture = true;
     return v;
   };
+
+  // Makes casual saving harder. It cannot stop someone who opens the dev tools.
+  const guard = (e) => { if (e.target.closest?.("img, video, .player, .work, .wall, .stage, .shots, .panel, .lightbox")) e.preventDefault(); };
+  addEventListener("contextmenu", guard);
+  addEventListener("dragstart", guard);
 
   // Play only what is on screen.
   const inView = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
