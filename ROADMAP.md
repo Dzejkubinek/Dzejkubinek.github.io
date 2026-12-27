@@ -22,7 +22,7 @@ Postęp: 14/18 (78%)
 - [x] Czołówka „Złotych ETP-ek” bez klipów i zdjęć
 - [ ] Dodać więcej shortów (np. Finał test, Cinematic Guru)
 - [x] ETP Games (teleturnieje) w sekcji aplikacji
-- [ ] Zrzuty ekranu z Czółka i Nakładki do sekcji aplikacji
+- [ ] Zrzuty ekranu z Czółka do sekcji aplikacji
 
 ## Publikacja
 - [x] Repo `Dzejkubinek.github.io` i GitHub Pages

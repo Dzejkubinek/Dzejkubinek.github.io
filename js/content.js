@@ -60,7 +60,6 @@ window.PORTFOLIO = {
   apps: [
     { title: "ETP Games", text: "Zestaw teleturniejów na stream: siatka pytań dla dwóch drużyn, quiz ABCD, pojedynki na czas, zgadywanie melodii. Sterujesz z panelu, plansza leci w OBS." },
     { title: "Czółko", text: "„Kim jestem?” w przeglądarce. Znajomi wchodzą z telefonu przez link albo kod QR, bez zakładania kont." },
-    { title: "Nakładka", text: "Mały program na Windows: półprzezroczysty obrazek nad grą, przez który da się klikać i rysować." },
   ],
 
   // ok = index of the right answer, counted from 0.
