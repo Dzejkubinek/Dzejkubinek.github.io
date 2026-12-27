@@ -16,9 +16,17 @@ window.TRANSLATION = {
   "Kawa w makro i duże napisy.": "Macro coffee shots and big type.",
 
   // graphics
-  "Złote ETP-ki, czołówka gali": "Złote ETP-ki, awards show opener",
   "Pakiet na stream": "Stream package",
-  "Ekran startowy na stream": "Stream starting screen",
+  "animowana czołówka": "animated opener",
+  "plakat": "poster",
+  "overlay, ekrany i panele": "overlay, screens and panels",
+  "plakat w dwóch wersjach": "poster in two versions",
+  "okładka płyty": "record cover",
+  "okładka książki": "book cover",
+  "plakat, wizualizacja na przystanku": "poster, bus stop mockup",
+  "okładka": "cover",
+  "okładka magazynu": "magazine cover",
+  "grafika w dwóch wersjach": "artwork in two versions",
 
   // game shows
   "Ankieta drużynowa": "Team survey",

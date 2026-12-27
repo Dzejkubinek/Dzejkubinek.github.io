@@ -69,7 +69,7 @@
     const media = isVideo(w.file) ? makeVideo(w.file, w.thumb, w.title) : el("img", { src: w.file, alt: w.title });
     boxMedia.replaceChildren(media);
     if (isVideo(w.file)) { media.controls = true; if (!calm) media.play().catch(() => {}); }
-    $("[data-lb-title]").textContent = w.title;
+    $("[data-lb-title]").textContent = w.kind ? `${w.title}, ${w.kind}` : w.title;
     if (!box.open) box.showModal();
   };
   $("[data-lb-prev]").onclick = () => show(current - 1);
@@ -102,7 +102,7 @@
     });
     players.push(loud);
     inView.observe(video);
-    reel.append(el("article", { class: "short" }, [wrap, el("h3", { text: s.title }), el("p", { text: s.note })]));
+    reel.append(el("article", { class: "short", id: "short-" + s.video.split("/").pop().replace(/\.\w+$/, "") }, [wrap, el("h3", { text: s.title }), el("p", { text: s.note })]));
   });
 
   /* ---------- hero wall, slides with the scroll ---------- */
@@ -147,7 +147,7 @@
     const media = isVideo(w.file) ? makeVideo(w.file, w.thumb, w.title) : el("img", { src: w.thumb || w.file, alt: "", loading: "lazy" });
     if (w.w) media.style.aspectRatio = `${w.w} / ${w.h}`;
     if (isVideo(w.file)) inView.observe(media);
-    const b = el("button", { class: "work", type: "button", "aria-label": t("Powiększ: ") + w.title }, media);
+    const b = el("button", { class: "work", type: "button", "aria-label": t("Powiększ: ") + w.title }, [media, w.kind && el("span", { class: "work-cap" }, [el("b", { text: w.title }), el("span", { text: w.kind })])]);
     b.onclick = () => show(i, P.works);
     if (!calm) { b.classList.add("is-rolled"); unroll.observe(b); }
     gallery.append(b);
