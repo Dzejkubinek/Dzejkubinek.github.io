@@ -57,8 +57,16 @@ window.PORTFOLIO = {
     { title: "Japan", file: "assets/work/japan.jpg", thumb: "assets/work/thumb/japan.jpg", w: 700, h: 700 },
   ],
 
+  // Game show boards. Each mode plays its frames in order: assets/gry/<id>-1.webp, -2, ...
+  modes: [
+    { id: "ankieta", frames: 4, title: "Ankieta drużynowa", text: "Dwie drużyny zgadują, co najczęściej odpowiadali ludzie. Trzy błędy i tracisz kolejkę." },
+    { id: "quiz", frames: 3, title: "Quiz ABCD", text: "Każdy gracz ma trzy życia i swoje punkty. Karta tego, kto odpowiada, się podświetla." },
+    { id: "siatka", frames: 2, title: "Siatka pytań", text: "Pięć kategorii, im trudniejsze pytanie, tym więcej punktów. Zdobyte pola zmieniają kolor na barwy drużyny." },
+    { id: "czyje", frames: 4, title: "Czyje to zdjęcie?", text: "Rozmyte zdjęcie powoli się odsłania, a gracze wskazują, do kogo należy." },
+    { id: "pojedynek", frames: 4, title: "Pojedynek na czas", text: "Jeden na jednego. Twój zegar tyka, dopóki nie zgadniesz." },
+  ],
+
   apps: [
-    { title: "ETP Games", text: "Zestaw teleturniejów na stream: siatka pytań dla dwóch drużyn, quiz ABCD, pojedynki na czas, zgadywanie melodii. Sterujesz z panelu, plansza leci w OBS." },
     { title: "Czółko", text: "„Kim jestem?” w przeglądarce. Znajomi wchodzą z telefonu przez link albo kod QR, bez zakładania kont.",
       // Screenshots: { title, file, w, h }. A game with shots gets its own large block.
       shots: [

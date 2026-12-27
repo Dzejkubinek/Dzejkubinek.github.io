@@ -73,7 +73,22 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 
 /* ---------- games: white, like the board itself ---------- */
 .gry { background: #fff; color: #111412; }
-.board { width: 100%; height: auto; }
+.etp h3 { font-size: clamp(3rem, 8vw, 7rem); }
+.etp > p { max-width: 36em; margin-top: 10px; font-size: 1.125rem; }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 12px; }
+.modes button { padding: 12px 16px; border: 2px solid #111412; background: none; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.modes button:hover { background: #e6e6e2; }
+.modes button[aria-pressed="true"] { background: #111412; color: #fff; }
+.stage {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden; cursor: pointer;
+  background: var(--sage) url("../assets/img/marble.jpg") center / cover;
+}
+.stage img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; opacity: 0; transition: opacity .35s; }
+.stage img.is-on { opacity: 1; }
+.etp > .stage-text { margin-top: 14px; min-height: 3em; }
+.panel { margin: 0; }
+.panel img { width: 100%; height: auto; }
+.panel figcaption { margin-top: 12px; }
 .play { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 6vw, 88px); }
 .quiz { background: #111412; color: #fff; border: 5px solid #111412; outline: 5px solid #fff; box-shadow: 14px 14px 0 5px #000; margin-right: 14px; }
 .quiz-bar { display: flex; justify-content: space-between; padding: 16px 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -91,7 +106,6 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .quiz-answers .is-right { background: var(--mint); border-color: var(--mint); color: #06251b; }
 .quiz-answers .is-wrong { background: var(--red); border-color: var(--red); }
 .quiz-big { font: 900 6rem/.9 var(--display); }
-.apps { display: grid; gap: 32px; }
 .app h3 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 .app p { margin-top: 10px; max-width: 36em; }
 
@@ -132,6 +146,9 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
   .work { margin-bottom: 8px; }
   .play { grid-template-columns: minmax(0, 1fr); }
   .shots { gap: 8px; }
+  .stage { width: calc(100% + 2 * var(--gutter)); margin-left: calc(var(--gutter) * -1); aspect-ratio: 3 / 2; }
+  .stage img { inset: 2%; width: 96%; height: 96%; }
+  .modes button { padding: 10px 12px; font-size: .9375rem; }
   .shots button { flex: 1 1 100%; }
   .shots .is-phone { flex-basis: 40%; }
   .quiz-answers button { padding: 10px; }

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -56,16 +56,25 @@
         <h2>Gry i teleturnieje</h2>
         <p>Na urodziny, na stream, na wieczór ze znajomymi. Ty prowadzisz z panelu, reszta gra.</p>
       </div>
-      <img class="board" src="assets/work/teleturniej-plansza.jpg" width="1571" height="849" loading="lazy" alt="Plansza teleturnieju: pięć kategorii po pięć pytań i wyniki dwóch drużyn">
+      <div class="etp">
+        <h3>ETP Games</h3>
+        <p>Pięć teleturniejów w jednym zestawie. Plansze lecą na stream przez OBS albo na telewizor. Wybierz grę:</p>
+        <div class="modes" data-modes role="group" aria-label="Wybierz teleturniej"></div>
+        <button class="stage" type="button" data-stage aria-label="Pokaż następny ekran gry"></button>
+        <p class="stage-text" data-stage-text aria-live="polite"></p>
+      </div>
       <div class="play">
         <div class="quiz" data-quiz>
           <div class="quiz-bar"><span>Zagraj</span><span data-quiz-score>0 pkt</span></div>
           <div class="quiz-timer"><span data-quiz-timer></span></div>
           <div class="quiz-body" data-quiz-body aria-live="polite"></div>
         </div>
-        <div class="apps" data-apps></div>
+        <figure class="panel">
+          <img src="assets/gry/panel.webp" width="1320" height="766" loading="lazy" alt="Panel prowadzącego: zegary graczy, aktywne hasło i przyciski do sterowania rundą">
+          <figcaption>Tak wygląda panel prowadzącego. Reszta widzi tylko planszę.</figcaption>
+        </figure>
       </div>
-      <div data-showcase></div>
+      <div class="apps" data-apps></div>
     </section>
 
     <section id="kontakt" class="kontakt">
@@ -87,7 +96,7 @@
     </div>
   </dialog>
 
-  <script src="js/content.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/content.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

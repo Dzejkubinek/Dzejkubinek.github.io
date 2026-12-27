@@ -21,7 +21,7 @@ Postęp: 15/18 (83%)
 - [x] Nick na overlayu zamazany
 - [x] Czołówka „Złotych ETP-ek” bez klipów i zdjęć
 - [ ] Dodać więcej shortów (np. Finał test, Cinematic Guru)
-- [x] ETP Games (teleturnieje) w sekcji aplikacji
+- [x] ETP Games: scena z pięcioma teleturniejami i panel prowadzącego
 - [x] Zrzuty ekranu z Czółka w sekcji gier
 
 ## Publikacja

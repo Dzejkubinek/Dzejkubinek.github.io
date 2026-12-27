@@ -139,16 +139,49 @@
   /* ---------- games ---------- */
   P.apps.forEach((a) => {
     const text = [el("h3", { text: a.title }), el("p", { text: a.text })];
-    if (!a.shots) return $("[data-apps]").append(el("article", { class: "app" }, text));
-    const shots = a.shots.map((s, i) => {
+    const shots = (a.shots || []).map((s, i) => {
       const b = el("button", { type: "button", "aria-label": "Powiększ: " + s.title }, el("img", { src: s.file, alt: "", width: s.w, height: s.h, loading: "lazy" }));
       b.style.setProperty("--ratio", s.w / s.h);
       if (s.h > s.w) b.className = "is-phone";
       b.onclick = () => show(i, a.shots);
       return b;
     });
-    $("[data-showcase]").append(el("article", { class: "app showcase" }, [...text, el("div", { class: "shots" }, shots)]));
+    $("[data-apps]").append(el("article", { class: "app showcase" }, [...text, el("div", { class: "shots" }, shots)]));
   });
+
+  /* Board stage: plays each mode's frames once, a click steps by hand. */
+  const stage = $("[data-stage]");
+  const modes = $("[data-modes]");
+  let mode, frame, stageTimer, stageSeen = false;
+  const setFrame = (i) => {
+    frame = i;
+    [...stage.children].forEach((img, j) => img.classList.toggle("is-on", j === i));
+  };
+  const schedule = () => {
+    clearTimeout(stageTimer);
+    if (calm || !stageSeen || frame >= stage.children.length - 1) return;
+    stageTimer = setTimeout(() => { setFrame(frame + 1); schedule(); }, 1900);
+  };
+  const setMode = (i) => {
+    mode = P.modes[i];
+    [...modes.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    $("[data-stage-text]").textContent = mode.text;
+    stage.replaceChildren(...Array.from({ length: mode.frames }, (_, n) =>
+      el("img", { src: `assets/gry/${mode.id}-${n + 1}.webp`, alt: n ? "" : "Plansza: " + mode.title })));
+    setFrame(0);
+    schedule();
+  };
+  P.modes.forEach((x, i) => {
+    const b = el("button", { type: "button", text: x.title });
+    b.onclick = () => setMode(i);
+    modes.append(b);
+  });
+  stage.onclick = () => { setFrame((frame + 1) % stage.children.length); clearTimeout(stageTimer); };
+  new IntersectionObserver(([e]) => {
+    stageSeen = e.intersectionRatio >= 0.5;
+    if (e.isIntersecting && !mode) setMode(0);
+    else if (mode) schedule();
+  }, { threshold: [0, 0.5], rootMargin: "200px 0px" }).observe(stage);
 
   const TIME = 12;
   const body = $("[data-quiz-body]");

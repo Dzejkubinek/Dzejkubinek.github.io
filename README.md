@@ -19,6 +19,7 @@ Prawie wszystko jest w jednym pliku: [`js/content.js`](js/content.js).
 | Shorty | `shorts` |
 | Grafiki, edity, overlaye | `works` |
 | Gry i aplikacje | `apps` |
+| Teleturnieje na scenie | `modes` (obrazki w `assets/gry/`) |
 | Pytania w quizie | `quiz` |
 | Pasek prac pod nickiem | `wall` |
 
