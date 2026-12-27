@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dzejkubinek: video editing, graphics, games</title>
+  <meta name="description" content="I edit shorts, design posters and stream overlays, and build game shows and party games.">
+  <meta property="og:title" content="Dzejkubinek: video editing, graphics, games">
+  <meta property="og:description" content="I edit shorts, design posters and stream overlays, and build game shows and party games.">
+  <meta property="og:image" content="https://dzejkubinek.github.io/assets/work/bold-move.jpg">
+  <meta name="theme-color" content="#171b18">
+  <link rel="alternate" hreflang="pl" href="https://dzejkubinek.github.io/">
+  <link rel="alternate" hreflang="en" href="https://dzejkubinek.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://dzejkubinek.github.io/en/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=7">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#shorty">Skip to work</a>
+
+  <header class="hero" id="start">
+    <nav aria-label="Sections">
+      <a href="#shorty">Shorts</a>
+      <a href="#grafiki">Graphics</a>
+      <a href="#gry">Games</a>
+      <a href="#kontakt">Contact</a>
+      <a class="lang" href="../" lang="pl" hreflang="pl" aria-label="Wersja polska">PL</a>
+    </nav>
+    <h1 aria-label="Dzejkubinek" data-name></h1>
+    <div class="hero-text">
+      <p>I edit shorts and design posters and stream overlays. I also build game shows and party games.</p>
+      <a class="btn" href="#kontakt">Hire me</a>
+    </div>
+    <div class="wall"><div class="wall-in" data-wall></div></div>
+  </header>
+
+  <main>
+    <section id="shorty" class="shorty">
+      <div class="head">
+        <h2>Shorts</h2>
+        <p>From your footage, or from scratch with stock clips. Click a video to turn the sound on.</p>
+      </div>
+      <div class="reel" data-shorts></div>
+    </section>
+
+    <section id="grafiki" class="grafiki">
+      <div class="head">
+        <h2>Graphics</h2>
+        <p>Posters, covers, overlays and intros. Click to enlarge.</p>
+      </div>
+      <div class="gallery" data-works></div>
+    </section>
+
+    <section id="gry" class="gry">
+      <div class="head">
+        <h2>Games and game shows</h2>
+        <p>For birthdays, streams and nights in with friends. You host from the control panel, everyone else plays.</p>
+      </div>
+      <div class="etp">
+        <h3>ETP Games</h3>
+        <p>Five game shows in one set. The boards go to your stream through OBS, or straight to a TV. The screens below are from the Polish version. Pick a game:</p>
+        <div class="modes" data-modes role="group" aria-label="Pick a game show"></div>
+        <button class="stage" type="button" data-stage aria-label="Show the next game screen"></button>
+        <p class="stage-text" data-stage-text aria-live="polite"></p>
+      </div>
+      <div class="play">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>Play</span><span data-quiz-score>0 pts</span></div>
+          <div class="quiz-timer"><span data-quiz-timer></span></div>
+          <div class="quiz-body" data-quiz-body aria-live="polite"></div>
+        </div>
+        <figure class="panel">
+          <img src="../assets/gry/panel.webp" width="1320" height="766" loading="lazy" alt="Host panel: player clocks, the current answer and buttons that run the round">
+          <figcaption>This is what the host sees. Everyone else only sees the board.</figcaption>
+        </figure>
+      </div>
+      <div class="apps" data-apps></div>
+    </section>
+
+    <section id="kontakt" class="kontakt">
+      <h2>Hire me</h2>
+      <p>Tell me what you need and when. If you have footage or a style you like, add a link. I’ll reply with a price.</p>
+      <div class="links" data-contact></div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" data-lightbox aria-label="Work preview">
+    <div class="lightbox-media" data-lb-media></div>
+    <div class="lightbox-bar">
+      <span data-lb-title></span>
+      <div>
+        <button type="button" data-lb-prev>Previous</button>
+        <button type="button" data-lb-next>Next</button>
+        <button type="button" data-lb-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/content.js?v=7"></script>
+  <script src="../js/en.js?v=7"></script>
+  <script src="../js/main.js?v=7"></script>
+</body>
+</html>

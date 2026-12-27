@@ -25,6 +25,13 @@ Prawie wszystko jest w jednym pliku: [`js/content.js`](js/content.js).
 
 Teksty sekcji są w [`index.html`](index.html).
 
+## Wersja angielska
+
+Adres: https://dzejkubinek.github.io/en/. Prace, zdjęcia i kontakt bierze z tego samego `content.js`, więc nową pracę dodajesz raz.
+
+- Teksty sekcji: [`en/index.html`](en/index.html).
+- Opisy prac, gier i pytania: [`js/en.js`](js/en.js), po lewej polski tekst, po prawej angielski. Tekst bez tłumaczenia pokaże się po polsku.
+
 ## Dodawanie shorta
 
 GitHub odrzuca pliki powyżej 100 MB, a duże filmy wolno się ładują. Zmniejsz film do 720×1280 przed wrzuceniem (wychodzi około 3–8 MB):
@@ -49,4 +56,4 @@ python -m http.server 8000
 
 i otwórz http://localhost:8000
 
-Po zmianie w `css/` albo `js/` podbij numer `?v=` w `index.html`, wtedy przeglądarki od razu pobiorą nową wersję.
+Po zmianie w `css/` albo `js/` podbij numer `?v=` w `index.html` i `en/index.html`, wtedy przeglądarki od razu pobiorą nową wersję.

@@ -2,7 +2,7 @@
 
 Cel: portfolio na GitHub Pages, które sprzedaje usługi: montaż shortów, grafiki i overlaye, aplikacje do zabawy.
 
-Postęp: 15/18 (83%)
+Postęp: 16/19 (84%)
 
 ## Strona
 - [x] Wygląd oparty na własnych pracach: tło z overlaya, duży nick, czerwień z „Bold Move”
@@ -11,6 +11,7 @@ Postęp: 15/18 (83%)
 - [x] Galeria grafik z rozwijaniem plakatów i powiększaniem
 - [x] Gry: plansza teleturnieju i grywalny quiz
 - [x] Kontakt
+- [x] Wersja angielska pod `/en/` z przełącznikiem w menu
 - [x] Widok na telefonie, obsługa klawiatury, reduced motion
 
 ## Treści

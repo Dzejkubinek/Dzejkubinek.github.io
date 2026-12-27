@@ -1,5 +1,15 @@
 (() => {
-  const P = window.PORTFOLIO;
+  // /en/ loads en.js with translations and sets data-root, because it sits one folder deeper.
+  const T = window.TRANSLATION || {};
+  const ROOT = document.documentElement.dataset.root || "";
+  const t = (s) => T[s] ?? s;
+  const localize = (v) => {
+    if (typeof v === "string") return v.startsWith("assets/") ? ROOT + v : t(v);
+    if (Array.isArray(v)) return v.map(localize);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, localize(x)]));
+    return v;
+  };
+  const P = localize(window.PORTFOLIO);
   const $ = (s, r = document) => r.querySelector(s);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = (tag, attrs = {}, kids = []) => {
@@ -70,12 +80,12 @@
   const reel = $("[data-shorts]");
   P.shorts.forEach((s) => {
     const video = makeVideo(s.video, s.poster, s.title);
-    const btn = el("button", { type: "button", text: "Włącz dźwięk" });
+    const btn = el("button", { type: "button", text: t("Włącz dźwięk") });
     const wrap = el("div", { class: "player" }, [video, btn]);
     const loud = (on) => {
       video.muted = !on;
       wrap.classList.toggle("is-loud", on);
-      btn.textContent = on ? "Wycisz" : "Włącz dźwięk";
+      btn.textContent = t(on ? "Wycisz" : "Włącz dźwięk");
     };
     wrap.addEventListener("click", () => {
       const on = video.muted;
@@ -99,7 +109,7 @@
       : el("img", { src: item.thumb, alt: "" });
     media.style.aspectRatio = short >= 0 ? "9 / 16" : `${item.w} / ${item.h}`;
     if (short >= 0) inView.observe(media);
-    const b = el("button", { type: "button", "aria-label": "Zobacz: " + item.title }, media);
+    const b = el("button", { type: "button", "aria-label": t("Zobacz: ") + item.title }, media);
     b.onclick = () => (short >= 0 ? reel.children[short].scrollIntoView({ block: "center", inline: "start" }) : show(work, P.works));
     wall.append(b);
   });
@@ -130,7 +140,7 @@
     const media = isVideo(w.file) ? makeVideo(w.file, w.thumb, w.title) : el("img", { src: w.thumb || w.file, alt: "", loading: "lazy" });
     if (w.w) media.style.aspectRatio = `${w.w} / ${w.h}`;
     if (isVideo(w.file)) inView.observe(media);
-    const b = el("button", { class: "work", type: "button", "aria-label": "Powiększ: " + w.title }, media);
+    const b = el("button", { class: "work", type: "button", "aria-label": t("Powiększ: ") + w.title }, media);
     b.onclick = () => show(i, P.works);
     if (!calm) { b.classList.add("is-rolled"); unroll.observe(b); }
     gallery.append(b);
@@ -140,7 +150,7 @@
   P.apps.forEach((a) => {
     const text = [el("h3", { text: a.title }), el("p", { text: a.text })];
     const shots = (a.shots || []).map((s, i) => {
-      const b = el("button", { type: "button", "aria-label": "Powiększ: " + s.title }, el("img", { src: s.file, alt: "", width: s.w, height: s.h, loading: "lazy" }));
+      const b = el("button", { type: "button", "aria-label": t("Powiększ: ") + s.title }, el("img", { src: s.file, alt: "", width: s.w, height: s.h, loading: "lazy" }));
       b.style.setProperty("--ratio", s.w / s.h);
       if (s.h > s.w) b.className = "is-phone";
       b.onclick = () => show(i, a.shots);
@@ -167,7 +177,7 @@
     [...modes.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
     $("[data-stage-text]").textContent = mode.text;
     stage.replaceChildren(...Array.from({ length: mode.frames }, (_, n) =>
-      el("img", { src: `assets/gry/${mode.id}-${n + 1}.webp`, alt: n ? "" : "Plansza: " + mode.title })));
+      el("img", { src: `${ROOT}assets/gry/${mode.id}-${n + 1}.webp`, alt: n ? "" : t("Plansza: ") + mode.title })));
     setFrame(0);
     schedule();
   };
@@ -187,7 +197,7 @@
   const body = $("[data-quiz-body]");
   const bar = $("[data-quiz-timer]");
   let qi, score, raf, started;
-  const setScore = (n) => { score = n; $("[data-quiz-score]").textContent = n + " pkt"; };
+  const setScore = (n) => { score = n; $("[data-quiz-score]").textContent = n + t(" pkt"); };
   const setTimer = (f) => { bar.style.transform = `scaleX(${Math.max(0, f)})`; };
   const button = (text, fn) => { const b = el("button", { class: "btn", type: "button", text }); b.onclick = fn; return b; };
   const start = () => { qi = 0; setScore(0); ask(); };
@@ -223,11 +233,11 @@
     setTimer(0);
     body.replaceChildren(
       el("span", { class: "quiz-big", text: String(score) }),
-      el("p", { text: "Podobną grę mogę zrobić z Twoimi pytaniami i w Twoich kolorach." }),
-      button("Jeszcze raz", start),
+      el("p", { text: t("Podobną grę mogę zrobić z Twoimi pytaniami i w Twoich kolorach.") }),
+      button(t("Jeszcze raz"), start),
     );
   }
-  body.append(el("p", { class: "quiz-q", text: "Cztery pytania, 12 sekund na każde. Szybsza odpowiedź to więcej punktów." }), button("Start", start));
+  body.append(el("p", { class: "quiz-q", text: t("Cztery pytania, 12 sekund na każde. Szybsza odpowiedź to więcej punktów.") }), button("Start", start));
 
   /* ---------- contact ---------- */
   const C = P.contact;
