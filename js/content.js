@@ -16,10 +16,9 @@ window.PORTFOLIO = {
   // The strip under the name. Each entry is part of a file name from shorts or works.
   wall: ["a_day_in_circles", "bold-move", "again", "grande", "back_to_earth", "silence", "11000_metres", "clarity-lens", "level_four", "coffee", "run"],
 
-  // The big before/after film on top. phone is a stacked version for narrow screens.
-  feature: { title: "Przed i po", video: "assets/video/side_by_side.mp4", poster: "assets/img/side_by_side.jpg",
-    phone: "assets/video/side_by_side_phone.mp4", phonePoster: "assets/img/side_by_side_phone.jpg",
-    note: "To samo ujęcie trzy razy: surowe nagranie, praca na osi czasu i gotowy film." },
+  // The big before/after film on top, waiting for the owner's own footage. null hides it.
+  // { title, video, poster, phone, phonePoster, note }; phone is a stacked version for narrow screens.
+  feature: null,
 
   // Horizontal 16:9 films. The first one is shown bigger.
   wide: [

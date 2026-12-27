@@ -54,6 +54,7 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 /* ---------- shorts ---------- */
 .reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) clamp(12px, 2vw, 28px); }
 .reel .short:nth-child(even) { translate: 0 clamp(30px, 5vw, 80px); }
+.feature:empty { display: none; }
 .feature .player { aspect-ratio: 12 / 5; }
 .feature, .widescreen { margin-bottom: clamp(36px, 5vw, 80px); }
 .widescreen { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto 1fr; gap: clamp(20px, 2.4vw, 36px) clamp(12px, 2vw, 28px); }

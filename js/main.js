@@ -106,7 +106,6 @@
   const reel = $("[data-shorts]");
   const narrow = matchMedia("(max-width: 760px)");
   const feature = $("[data-feature]");
-  addFilm(P.feature, feature);
   // The stacked version is a separate file, so swap it when the screen turns narrow.
   const fitFeature = () => {
     const v = $("video", feature);
@@ -117,8 +116,11 @@
     inView.unobserve(v);
     inView.observe(v);
   };
-  if (narrow.matches) fitFeature();
-  narrow.addEventListener("change", fitFeature);
+  if (P.feature) {
+    addFilm(P.feature, feature);
+    if (narrow.matches) fitFeature();
+    narrow.addEventListener("change", fitFeature);
+  }
   P.wide.forEach((s) => addFilm(s, $("[data-wide]")));
   P.shorts.forEach((s) => addFilm(s, reel));
 
