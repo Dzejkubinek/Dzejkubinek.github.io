@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; }
 .btn:hover { background: #a50f15; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; overflow: hidden; color: var(--ink); background: linear-gradient(rgb(236 226 207 / .5), rgb(236 226 207 / .5)), var(--cream) url("../assets/img/marble.jpg") center top / cover; padding-bottom: clamp(28px, 4vw, 56px); }
+.hero { position: relative; overflow: hidden; background: var(--ink); padding-bottom: clamp(28px, 4vw, 56px); }
 .hero nav { display: flex; gap: clamp(10px, 2.4vw, 34px); padding: 18px var(--gutter) 0; font-weight: 600; }
 .hero nav a { text-decoration: none; padding: 6px 0; }
 .hero nav .lang { margin-left: auto; }
@@ -82,7 +82,7 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .modes button[aria-pressed="true"] { background: #111412; color: #fff; }
 .stage {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden; cursor: pointer;
-  background: var(--sage) url("../assets/img/marble.jpg") center / cover;
+  background: var(--sage);
 }
 .stage img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; opacity: 0; transition: opacity .35s; }
 .stage img.is-on { opacity: 1; }
@@ -119,7 +119,7 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .shots img { width: 100%; height: auto; }
 
 /* ---------- about and prices ---------- */
-.omnie { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px) clamp(36px, 7vw, 120px); color: var(--ink); background: linear-gradient(rgb(236 226 207 / .6), rgb(236 226 207 / .6)), var(--cream) url("../assets/img/marble.jpg") center / cover; }
+.omnie { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px) clamp(36px, 7vw, 120px); color: var(--ink); background: var(--cream); }
 .omnie h2 { grid-column: 1 / -1; font-size: clamp(3.5rem, 13vw, 12rem); }
 .omnie-text { display: grid; align-content: start; gap: 1em; max-width: 34em; font-size: clamp(1.1875rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; }
 .tools { display: grid; align-content: start; gap: 18px; margin: 0; }
