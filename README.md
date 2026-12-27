@@ -23,7 +23,7 @@ Prawie wszystko jest w jednym pliku: [`js/content.js`](js/content.js).
 | Pytania w quizie | `quiz` |
 | Pasek prac pod nickiem | `wall` |
 
-Teksty sekcji są w [`index.html`](index.html).
+Teksty sekcji, „O mnie” i cennik są w [`index.html`](index.html). Zmieniając cenę, popraw też [`en/index.html`](en/index.html) (ceny w euro).
 
 ## Wersja angielska
 

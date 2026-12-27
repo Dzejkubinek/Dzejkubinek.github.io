@@ -63,6 +63,7 @@ window.TRANSLATION = {
   "Plansza: ": "Board: ",
   " pkt": " pts",
   "Podobną grę mogę zrobić z Twoimi pytaniami i w Twoich kolorach.": "I can make a game like this with your questions and your colours.",
+  "Skopiowano nick": "Name copied",
   "Jeszcze raz": "Play again",
   "Cztery pytania, 12 sekund na każde. Szybsza odpowiedź to więcej punktów.":
     "Four questions, 12 seconds each. Faster answers score more.",

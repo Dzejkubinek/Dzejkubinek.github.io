@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -27,7 +27,9 @@
       <a href="#shorty">Shorty</a>
       <a href="#grafiki">Grafiki</a>
       <a href="#gry">Gry</a>
-      <a href="#kontakt">Kontakt</a>
+      <a class="wide" href="#o-mnie">O mnie</a>
+      <a href="#cennik">Cennik</a>
+      <a class="wide" href="#kontakt">Kontakt</a>
       <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
     </nav>
     <h1 aria-label="Dzejkubinek" data-name></h1>
@@ -81,6 +83,34 @@
       <div class="apps" data-apps></div>
     </section>
 
+    <section id="o-mnie" class="omnie">
+      <h2>O mnie</h2>
+      <div class="omnie-text">
+        <p>Cześć, tu Dzejkubinek. Od około 6 lat montuję, projektuję i koduję: głównie własne projekty, do tego rzeczy dla prywatnych osób.</p>
+        <p>Wszystko robię samodzielnie. Jeśli zamawiasz teleturniej, plansze, animacje i kod wychodzą spod jednej ręki, a Ty rozmawiasz z jedną osobą.</p>
+      </div>
+      <dl class="tools">
+        <div><dt>Montaż</dt><dd>DaVinci Resolve</dd></div>
+        <div><dt>Grafika</dt><dd>Photoshop</dd></div>
+        <div><dt>Gry i strony</dt><dd>JavaScript, HTML, CSS, Node.js, OBS</dd></div>
+        <div><dt>Poza tym</dt><dd>Python, C++, a teraz uczę się Rusta</dd></div>
+      </dl>
+    </section>
+
+    <section id="cennik" class="cennik">
+      <div class="head">
+        <h2>Cennik</h2>
+        <p>Dokładną cenę podaję przed startem, jak zobaczę materiał. Potem się nie zmienia, chyba że zmieni się zlecenie.</p>
+      </div>
+      <ul class="prices">
+        <li><h3>Short</h3><p>Od 10 do 60 sekund, pion 9:16. Cięcie, napisy i dźwięk. Górna cena to kolaże i animacje.</p><strong>120–300 zł</strong></li>
+        <li><h3>Plakat, okładka</h3><p>Jeden projekt, gotowy do internetu albo do druku.</p><strong>100–200 zł</strong></li>
+        <li><h3>Pakiet na stream</h3><p>Ekran startowy, przerwa, ramka na kamerę i overlay do OBS w jednym stylu.</p><strong>150–300 zł</strong></li>
+        <li><h3>Gra, teleturniej</h3><p>Twoje pytania, Twoje kolory, panel dla prowadzącego.</p><strong>do ustalenia</strong></li>
+      </ul>
+      <p class="prices-note">Dwie rundy poprawek są w cenie. Wysyłasz materiał i przykład stylu, ustalamy cenę i termin, dostajesz pierwszą wersję i piszesz, co zmienić.</p>
+    </section>
+
     <section id="kontakt" class="kontakt">
       <h2>Zleć mi coś</h2>
       <p>Napisz, co mam zrobić i na kiedy. Jeśli masz materiał albo przykład stylu, wrzuć link. Odpiszę z ceną.</p>
@@ -100,7 +130,7 @@
     </div>
   </dialog>
 
-  <script src="js/content.js?v=7"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/content.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

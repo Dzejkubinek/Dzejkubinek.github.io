@@ -2,7 +2,7 @@
 
 Cel: portfolio na GitHub Pages, które sprzedaje usługi: montaż shortów, grafiki i overlaye, aplikacje do zabawy.
 
-Postęp: 16/19 (84%)
+Postęp: 19/23 (83%)
 
 ## Strona
 - [x] Wygląd oparty na własnych pracach: tło z overlaya, duży nick, czerwień z „Bold Move”
@@ -17,7 +17,11 @@ Postęp: 16/19 (84%)
 ## Treści
 - [x] Shorty ze „Stock test” skompresowane do wersji na stronę
 - [x] Aesthetic (old costume, level four, it's the phone) i Back to Earth
-- [ ] Uzupełnić kontakt w `js/content.js` (e-mail, Discord, Instagram, TikTok)
+- [x] Kontakt: Instagram i Discord
+- [ ] Dodać e-mail w `js/content.js`
+- [x] „O mnie” z narzędziami i językami
+- [x] Cennik z widełkami i poprawkami
+- [ ] Dodać opinie osób, dla których coś powstało
 - [x] Galeria: 20 grafik z `Obrazy/EDITS` i `STREAM OVERLAYS`, z powiększaniem
 - [x] Nick na overlayu zamazany
 - [x] Czołówka „Złotych ETP-ek” bez klipów i zdjęć

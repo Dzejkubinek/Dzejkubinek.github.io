@@ -6,8 +6,8 @@ window.PORTFOLIO = {
   // Leave a value empty ("") to hide that button. Use full links (https://...).
   contact: {
     email: "",
-    discord: "",
-    instagram: "",
+    discord: "dzejkubinek", // user name; the button copies it
+    instagram: "https://www.instagram.com/dzejkubinek/",
     tiktok: "",
     youtube: "",
     github: "https://github.com/Dzejkubinek",

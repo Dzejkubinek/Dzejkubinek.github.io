@@ -243,6 +243,17 @@
   const C = P.contact;
   [
     C.email && ["E-mail", "mailto:" + C.email],
-    ["Discord", C.discord], ["Instagram", C.instagram], ["TikTok", C.tiktok], ["YouTube", C.youtube], ["GitHub", C.github],
+    ["Instagram", C.instagram], ["TikTok", C.tiktok], ["YouTube", C.youtube], ["GitHub", C.github],
   ].filter((l) => l && l[1]).forEach(([text, href]) => $("[data-contact]").append(el("a", { class: "btn", href, text })));
+  // Discord has no public profile link by user name, so the button copies the name instead.
+  if (C.discord) {
+    const label = "Discord: " + C.discord;
+    const b = button(label, async () => {
+      try { await navigator.clipboard.writeText(C.discord); } catch { return; }
+      b.textContent = t("Skopiowano nick");
+      setTimeout(() => (b.textContent = label), 1600);
+    });
+    b.setAttribute("aria-live", "polite");
+    $("[data-contact]").prepend(b);
+  }
 })();
