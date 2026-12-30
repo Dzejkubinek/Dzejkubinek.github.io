@@ -49,6 +49,7 @@ window.TRANSLATION = {
   "Zmyśl odpowiedź, w którą uwierzy reszta.": "Make up an answer the others will believe.",
   "Tajne słowa": "Secret words",
   "Kapitan daje jedno słowo, drużyna szuka swoich pól.": "The captain gives one word, the team finds its tiles.",
+  "Czółko": "Who am I?",
   "Wszyscy wiedzą, kim jesteś. Oprócz Ciebie.": "Everyone knows who you are. Except you.",
   "Ile to jest?": "How many?",
   "Nikt nie zna odpowiedzi. Wygrywa najbliższy strzał.": "Nobody knows the answer. The closest guess wins.",
@@ -58,16 +59,6 @@ window.TRANSLATION = {
   "Kto pierwszy naciśnie na telefonie, ten odpowiada.": "First to hit the buzzer on their phone answers.",
   "Quiz na życia": "Quiz for lives",
   "Zła odpowiedź zabiera życie. Zostaje jedna osoba.": "A wrong answer costs a life. One player is left.",
-
-  // apps
-  "Czółko": "Czółko (Who am I?)",
-  "„Kim jestem?” w przeglądarce. Znajomi wchodzą z telefonu przez link albo kod QR, bez zakładania kont.":
-    "The “Who am I?” guessing game in a browser. Friends join on their phones with a link or a QR code, no accounts needed.",
-  "Czółko, rozgrywka": "Czółko, gameplay",
-  "Czółko na telefonie": "Czółko on a phone",
-  "Czółko, głosowanie na telefonie": "Czółko, voting on a phone",
-  "Czółko, dołączanie do gry": "Czółko, joining a game",
-  "Czółko, wyniki": "Czółko, results",
 
   // interface
   "Włącz dźwięk": "Sound on",

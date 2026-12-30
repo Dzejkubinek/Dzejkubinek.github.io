@@ -28,7 +28,7 @@
   };
 
   // Makes casual saving harder. It cannot stop someone who opens the dev tools.
-  const guard = (e) => { if (e.target.closest?.("img, video, .player, .work, .wall, .shots, .lightbox")) e.preventDefault(); };
+  const guard = (e) => { if (e.target.closest?.("img, video, .player, .work, .wall, .lightbox")) e.preventDefault(); };
   addEventListener("contextmenu", guard);
   addEventListener("dragstart", guard);
 
@@ -180,17 +180,6 @@
       : el("img", { src: g.image, alt: "", width: 960, height: 540, loading: "lazy" });
     if (g.video) inView.observe(media);
     $("[data-games]").append(el("li", { class: g.video ? "is-main" : "" }, [media, el("h3", { text: g.title }), el("p", { text: g.text })]));
-  });
-  P.apps.forEach((a) => {
-    const text = [el("h3", { text: a.title }), el("p", { text: a.text })];
-    const shots = (a.shots || []).map((s, i) => {
-      const b = el("button", { type: "button", "aria-label": t("Powiększ: ") + s.title }, el("img", { src: s.file, alt: "", width: s.w, height: s.h, loading: "lazy" }));
-      b.style.setProperty("--ratio", s.w / s.h);
-      if (s.h > s.w) b.className = "is-phone";
-      b.onclick = () => show(i, a.shots);
-      return b;
-    });
-    $("[data-apps]").append(el("article", { class: "app showcase" }, [...text, el("div", { class: "shots" }, shots)]));
   });
 
   /* ---------- contact ---------- */

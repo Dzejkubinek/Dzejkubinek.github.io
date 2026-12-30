@@ -108,16 +108,4 @@ window.PORTFOLIO = {
     { title: "Quiz na życia", image: "assets/gry/quiz-na-zycia.webp",
       text: "Zła odpowiedź zabiera życie. Zostaje jedna osoba." },
   ],
-
-  apps: [
-    { title: "Czółko", text: "„Kim jestem?” w przeglądarce. Znajomi wchodzą z telefonu przez link albo kod QR, bez zakładania kont.",
-      // Screenshots: { title, file, w, h }. A game with shots gets its own large block.
-      shots: [
-        { title: "Czółko, rozgrywka", file: "assets/gry/czolko-rozgrywka.webp", w: 1425, h: 900 },
-        { title: "Czółko na telefonie", file: "assets/gry/czolko-telefon-gra.webp", w: 375, h: 844 },
-        { title: "Czółko, głosowanie na telefonie", file: "assets/gry/czolko-telefon-glosowanie.webp", w: 375, h: 844 },
-        { title: "Czółko, dołączanie do gry", file: "assets/gry/czolko-dolaczanie.webp", w: 1440, h: 900 },
-        { title: "Czółko, wyniki", file: "assets/gry/czolko-wyniki.webp", w: 1425, h: 900 },
-      ] },
-  ],
 };

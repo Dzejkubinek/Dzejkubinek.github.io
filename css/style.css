@@ -97,16 +97,6 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
 .games-cta { margin-top: clamp(48px, 6vw, 88px); }
 .games-cta h3 { font-size: clamp(2.5rem, 6vw, 5.5rem); }
 .games-cta p { margin: 14px 0 24px; max-width: 34em; font-size: 1.125rem; }
-.app h3 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
-.app p { margin-top: 10px; max-width: 36em; }
-
-.showcase { margin-top: clamp(64px, 9vw, 130px); }
-.showcase h3 { font-size: clamp(3rem, 8vw, 7rem); }
-.showcase p { font-size: 1.125rem; }
-/* Flex shares follow each image's ratio, so every row has one common height. */
-.shots { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 40px); }
-.shots button { flex: var(--ratio) 1 calc(var(--ratio) * 30%); padding: 0; border: 0; background: #111412; cursor: zoom-in; }
-.shots img { width: 100%; height: auto; }
 
 /* ---------- about and prices ---------- */
 .omnie { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px) clamp(36px, 7vw, 120px); color: var(--ink); background: var(--cream); }
@@ -163,9 +153,6 @@ section { padding: clamp(64px, 9vw, 140px) var(--gutter); }
   .shorty { padding-bottom: 72px; }
   .gallery { columns: 2; column-gap: 8px; }
   .work { margin-bottom: 8px; }
-  .shots { gap: 8px; }
-  .shots button { flex: 1 1 100%; }
-  .shots .is-phone { flex-basis: 40%; }
   .games { gap: 24px 10px; }
   .games li { grid-column: span 6; }
   .games .is-main, .games .is-main:nth-child(-n + 2) { grid-column: 1 / -1; }
