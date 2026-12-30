@@ -30,21 +30,34 @@ window.TRANSLATION = {
   // graphics
   "Pakiet na stream": "Stream package",
 
-  // game shows
+  // party games; the film is a different file in English
+  "assets/gry/film-pl.mp4": "assets/gry/film-en.mp4",
+  "assets/gry/film-pl.webp": "assets/gry/film-en.webp",
+  "Minigry na imprezę": "Party games",
+  "Wilkołaki": "Werewolves",
+  "W nocy wilki polują. W dzień cała ekipa szuka winnych.": "The wolves hunt at night. By day everyone looks for them.",
+  "Walka o podłogę": "Fight for the floor",
+  "Do 30 graczy i pojedynki na czas. Wygrywasz, bierzesz pole rywala.": "Up to 30 players, duels against the clock. Win and take your rival's tile.",
+  "Kto z nas?": "Which one of us?",
+  "Głosujecie w tajemnicy, a ekran mówi, co ekipa o kim myśli.": "Everyone votes in secret. The screen shows what the group really thinks.",
+  "Wszyscy znają hasło. Jedna osoba udaje, że też.": "Everyone knows the word. One person is faking it.",
+  "Na tej samej fali": "On the same wavelength",
+  "Jedno skojarzenie i cała ekipa celuje suwakiem.": "One hint, and everyone aims their slider.",
+  "Czyje to?": "Whose is it?",
+  "Zdjęcia od Twoich znajomych. Reszta zgaduje, czyje są.": "Photos from your friends. The rest guess who sent them.",
+  "Ściemniacz": "Bluffer",
+  "Zmyśl odpowiedź, w którą uwierzy reszta.": "Make up an answer the others will believe.",
+  "Tajne słowa": "Secret words",
+  "Kapitan daje jedno słowo, drużyna szuka swoich pól.": "The captain gives one word, the team finds its tiles.",
+  "Wszyscy wiedzą, kim jesteś. Oprócz Ciebie.": "Everyone knows who you are. Except you.",
+  "Ile to jest?": "How many?",
+  "Nikt nie zna odpowiedzi. Wygrywa najbliższy strzał.": "Nobody knows the answer. The closest guess wins.",
   "Ankieta drużynowa": "Team survey",
-  "Dwie drużyny zgadują, co najczęściej odpowiadali ludzie. Trzy błędy i tracisz kolejkę.":
-    "Two teams guess the most popular survey answers. Three misses and you lose your turn.",
-  "Quiz ABCD": "ABCD quiz",
-  "Każdy gracz ma trzy życia i swoje punkty. Karta tego, kto odpowiada, się podświetla.":
-    "Every player has three lives and their own score. The card of whoever is answering lights up.",
+  "Dwie drużyny, jeden przycisk i trzy błędy.": "Two teams, one buzzer, three misses.",
   "Siatka pytań": "Question grid",
-  "Pięć kategorii, im trudniejsze pytanie, tym więcej punktów. Zdobyte pola zmieniają kolor na barwy drużyny.":
-    "Five categories, and harder questions score more. Tiles you win turn your team's colour.",
-  "Czyje to zdjęcie?": "Whose photo is it?",
-  "Rozmyte zdjęcie powoli się odsłania, a gracze wskazują, do kogo należy.":
-    "A blurred photo slowly clears while players guess who it belongs to.",
-  "Pojedynek na czas": "Duel against the clock",
-  "Jeden na jednego. Twój zegar tyka, dopóki nie zgadniesz.": "One on one. Your clock keeps running until you get it right.",
+  "Kto pierwszy naciśnie na telefonie, ten odpowiada.": "First to hit the buzzer on their phone answers.",
+  "Quiz na życia": "Quiz for lives",
+  "Zła odpowiedź zabiera życie. Zostaje jedna osoba.": "A wrong answer costs a life. One player is left.",
 
   // apps
   "Czółko": "Czółko (Who am I?)",
@@ -56,25 +69,10 @@ window.TRANSLATION = {
   "Czółko, dołączanie do gry": "Czółko, joining a game",
   "Czółko, wyniki": "Czółko, results",
 
-  // quiz
-  "W którym roku upadł mur berliński?": "What year did the Berlin Wall fall?",
-  "Ile nóg ma pająk?": "How many legs does a spider have?",
-  "Które miasto było stolicą Polski przed Warszawą?": "Which city was the capital of Poland before Warsaw?",
-  "Która planeta jest największa w Układzie Słonecznym?": "Which is the largest planet in the Solar System?",
-  "Neptun": "Neptune",
-  "Ziemia": "Earth",
-  "Jowisz": "Jupiter",
-
   // interface
   "Włącz dźwięk": "Sound on",
   "Wycisz": "Mute",
   "Zobacz: ": "View: ",
   "Powiększ: ": "Enlarge: ",
-  "Plansza: ": "Board: ",
-  " pkt": " pts",
-  "Podobną grę mogę zrobić z Twoimi pytaniami i w Twoich kolorach.": "I can make a game like this with your questions and your colours.",
   "Skopiowano nick": "Name copied",
-  "Jeszcze raz": "Play again",
-  "Cztery pytania, 12 sekund na każde. Szybsza odpowiedź to więcej punktów.":
-    "Four questions, 12 seconds each. Faster answers score more.",
 };

@@ -77,13 +77,36 @@ window.PORTFOLIO = {
     { title: "Japan", file: "assets/work/japan.jpg", thumb: "assets/work/thumb/japan.jpg", w: 700, h: 700 },
   ],
 
-  // Game show boards. Each mode plays its frames in order: assets/gry/<id>-1.webp, -2, ...
-  modes: [
-    { id: "ankieta", frames: 4, title: "Ankieta drużynowa", text: "Dwie drużyny zgadują, co najczęściej odpowiadali ludzie. Trzy błędy i tracisz kolejkę." },
-    { id: "quiz", frames: 3, title: "Quiz ABCD", text: "Każdy gracz ma trzy życia i swoje punkty. Karta tego, kto odpowiada, się podświetla." },
-    { id: "siatka", frames: 2, title: "Siatka pytań", text: "Pięć kategorii, im trudniejsze pytanie, tym więcej punktów. Zdobyte pola zmieniają kolor na barwy drużyny." },
-    { id: "czyje", frames: 4, title: "Czyje to zdjęcie?", text: "Rozmyte zdjęcie powoli się odsłania, a gracze wskazują, do kogo należy." },
-    { id: "pojedynek", frames: 4, title: "Pojedynek na czas", text: "Jeden na jednego. Twój zegar tyka, dopóki nie zgadniesz." },
+  // Party games. The film has sound and its own English file (see en.js).
+  gameFilm: { title: "Minigry na imprezę", video: "assets/gry/film-pl.mp4", poster: "assets/gry/film-pl.webp" },
+  // Entries with a video are shown bigger and play silently on screen.
+  games: [
+    { title: "Wilkołaki", video: "assets/gry/wilkolaki.mp4", image: "assets/gry/wilkolaki.webp",
+      text: "W nocy wilki polują. W dzień cała ekipa szuka winnych." },
+    { title: "Walka o podłogę", video: "assets/gry/walka-o-podloge.mp4", image: "assets/gry/walka-o-podloge.webp",
+      text: "Do 30 graczy i pojedynki na czas. Wygrywasz, bierzesz pole rywala." },
+    { title: "Kto z nas?", video: "assets/gry/kto-z-nas.mp4", image: "assets/gry/kto-z-nas.webp",
+      text: "Głosujecie w tajemnicy, a ekran mówi, co ekipa o kim myśli." },
+    { title: "Impostor", video: "assets/gry/impostor.mp4", image: "assets/gry/impostor.webp",
+      text: "Wszyscy znają hasło. Jedna osoba udaje, że też." },
+    { title: "Na tej samej fali", video: "assets/gry/fala.mp4", image: "assets/gry/fala.webp",
+      text: "Jedno skojarzenie i cała ekipa celuje suwakiem." },
+    { title: "Czyje to?", image: "assets/gry/czyje-to.webp",
+      text: "Zdjęcia od Twoich znajomych. Reszta zgaduje, czyje są." },
+    { title: "Ściemniacz", image: "assets/gry/sciemniacz.webp",
+      text: "Zmyśl odpowiedź, w którą uwierzy reszta." },
+    { title: "Tajne słowa", image: "assets/gry/tajne-slowa.webp",
+      text: "Kapitan daje jedno słowo, drużyna szuka swoich pól." },
+    { title: "Czółko", image: "assets/gry/minigra-czolko.webp",
+      text: "Wszyscy wiedzą, kim jesteś. Oprócz Ciebie." },
+    { title: "Ile to jest?", image: "assets/gry/ile-to-jest.webp",
+      text: "Nikt nie zna odpowiedzi. Wygrywa najbliższy strzał." },
+    { title: "Ankieta drużynowa", image: "assets/gry/ankieta-druzynowa.webp",
+      text: "Dwie drużyny, jeden przycisk i trzy błędy." },
+    { title: "Siatka pytań", image: "assets/gry/siatka-pytan.webp",
+      text: "Kto pierwszy naciśnie na telefonie, ten odpowiada." },
+    { title: "Quiz na życia", image: "assets/gry/quiz-na-zycia.webp",
+      text: "Zła odpowiedź zabiera życie. Zostaje jedna osoba." },
   ],
 
   apps: [
@@ -96,13 +119,5 @@ window.PORTFOLIO = {
         { title: "Czółko, dołączanie do gry", file: "assets/gry/czolko-dolaczanie.webp", w: 1440, h: 900 },
         { title: "Czółko, wyniki", file: "assets/gry/czolko-wyniki.webp", w: 1425, h: 900 },
       ] },
-  ],
-
-  // ok = index of the right answer, counted from 0.
-  quiz: [
-    { q: "W którym roku upadł mur berliński?", a: ["1987","1989","1991","1993"], ok: 1 },
-    { q: "Ile nóg ma pająk?", a: ["6","10","8","12"], ok: 2 },
-    { q: "Które miasto było stolicą Polski przed Warszawą?", a: ["Kraków","Poznań","Gdańsk","Lublin"], ok: 0 },
-    { q: "Która planeta jest największa w Układzie Słonecznym?", a: ["Saturn","Neptun","Ziemia","Jowisz"], ok: 3 },
   ],
 };

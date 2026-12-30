@@ -4,7 +4,7 @@
   const ROOT = document.documentElement.dataset.root || "";
   const t = (s) => T[s] ?? s;
   const localize = (v) => {
-    if (typeof v === "string") return v.startsWith("assets/") ? ROOT + v : t(v);
+    if (typeof v === "string") return v.startsWith("assets/") ? ROOT + t(v) : t(v);
     if (Array.isArray(v)) return v.map(localize);
     if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, localize(x)]));
     return v;
@@ -28,7 +28,7 @@
   };
 
   // Makes casual saving harder. It cannot stop someone who opens the dev tools.
-  const guard = (e) => { if (e.target.closest?.("img, video, .player, .work, .wall, .stage, .shots, .panel, .lightbox")) e.preventDefault(); };
+  const guard = (e) => { if (e.target.closest?.("img, video, .player, .work, .wall, .shots, .lightbox")) e.preventDefault(); };
   addEventListener("contextmenu", guard);
   addEventListener("dragstart", guard);
 
@@ -101,7 +101,7 @@
     });
     players.push(loud);
     inView.observe(video);
-    host.append(el("article", { class: "short", id: "short-" + s.video.split("/").pop().replace(/\.\w+$/, "") }, [wrap, el("h3", { text: s.title }), el("p", { text: s.note })]));
+    host.append(el("article", { class: "short", id: "short-" + s.video.split("/").pop().replace(/\.\w+$/, "") }, [wrap, ...(s.note ? [el("h3", { text: s.title }), el("p", { text: s.note })] : [])]));
   };
   const reel = $("[data-shorts]");
   const narrow = matchMedia("(max-width: 760px)");
@@ -173,6 +173,14 @@
   });
 
   /* ---------- games ---------- */
+  addFilm(P.gameFilm, $("[data-game-film]"));
+  P.games.forEach((g) => {
+    const media = g.video
+      ? makeVideo(g.video, g.image, g.title)
+      : el("img", { src: g.image, alt: "", width: 960, height: 540, loading: "lazy" });
+    if (g.video) inView.observe(media);
+    $("[data-games]").append(el("li", { class: g.video ? "is-main" : "" }, [media, el("h3", { text: g.title }), el("p", { text: g.text })]));
+  });
   P.apps.forEach((a) => {
     const text = [el("h3", { text: a.title }), el("p", { text: a.text })];
     const shots = (a.shots || []).map((s, i) => {
@@ -185,86 +193,6 @@
     $("[data-apps]").append(el("article", { class: "app showcase" }, [...text, el("div", { class: "shots" }, shots)]));
   });
 
-  /* Board stage: plays each mode's frames once, a click steps by hand. */
-  const stage = $("[data-stage]");
-  const modes = $("[data-modes]");
-  let mode, frame, stageTimer, stageSeen = false;
-  const setFrame = (i) => {
-    frame = i;
-    [...stage.children].forEach((img, j) => img.classList.toggle("is-on", j === i));
-  };
-  const schedule = () => {
-    clearTimeout(stageTimer);
-    if (calm || !stageSeen || frame >= stage.children.length - 1) return;
-    stageTimer = setTimeout(() => { setFrame(frame + 1); schedule(); }, 1900);
-  };
-  const setMode = (i) => {
-    mode = P.modes[i];
-    [...modes.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-    $("[data-stage-text]").textContent = mode.text;
-    stage.replaceChildren(...Array.from({ length: mode.frames }, (_, n) =>
-      el("img", { src: `${ROOT}assets/gry/${mode.id}-${n + 1}.webp`, alt: n ? "" : t("Plansza: ") + mode.title })));
-    setFrame(0);
-    schedule();
-  };
-  P.modes.forEach((x, i) => {
-    const b = el("button", { type: "button", text: x.title });
-    b.onclick = () => setMode(i);
-    modes.append(b);
-  });
-  stage.onclick = () => { setFrame((frame + 1) % stage.children.length); clearTimeout(stageTimer); };
-  new IntersectionObserver(([e]) => {
-    stageSeen = e.intersectionRatio >= 0.5;
-    if (e.isIntersecting && !mode) setMode(0);
-    else if (mode) schedule();
-  }, { threshold: [0, 0.5], rootMargin: "200px 0px" }).observe(stage);
-
-  const TIME = 12;
-  const body = $("[data-quiz-body]");
-  const bar = $("[data-quiz-timer]");
-  let qi, score, raf, started;
-  const setScore = (n) => { score = n; $("[data-quiz-score]").textContent = n + t(" pkt"); };
-  const setTimer = (f) => { bar.style.transform = `scaleX(${Math.max(0, f)})`; };
-  const button = (text, fn) => { const b = el("button", { class: "btn", type: "button", text }); b.onclick = fn; return b; };
-  const start = () => { qi = 0; setScore(0); ask(); };
-
-  function ask() {
-    const Q = P.quiz[qi];
-    const answers = el("div", { class: "quiz-answers" }, Q.a.map((text, i) => {
-      const b = el("button", { type: "button", text });
-      b.onclick = () => answer(i);
-      return b;
-    }));
-    body.replaceChildren(el("p", { class: "quiz-q", text: Q.q }), answers);
-    started = performance.now();
-    const tick = (now) => {
-      const left = TIME - (now - started) / 1000;
-      setTimer(left / TIME);
-      left <= 0 ? answer(-1) : (raf = requestAnimationFrame(tick));
-    };
-    raf = requestAnimationFrame(tick);
-  }
-  function answer(i) {
-    cancelAnimationFrame(raf);
-    const Q = P.quiz[qi];
-    [...$(".quiz-answers", body).children].forEach((b, j) => {
-      b.disabled = true;
-      if (j === Q.ok) b.classList.add("is-right");
-      else if (j === i) b.classList.add("is-wrong");
-    });
-    if (i === Q.ok) setScore(score + 100 + Math.round((TIME - (performance.now() - started) / 1000) * 25));
-    setTimeout(() => (++qi < P.quiz.length ? ask() : end()), 1100);
-  }
-  function end() {
-    setTimer(0);
-    body.replaceChildren(
-      el("span", { class: "quiz-big", text: String(score) }),
-      el("p", { text: t("Podobną grę mogę zrobić z Twoimi pytaniami i w Twoich kolorach.") }),
-      button(t("Jeszcze raz"), start),
-    );
-  }
-  body.append(el("p", { class: "quiz-q", text: t("Cztery pytania, 12 sekund na każde. Szybsza odpowiedź to więcej punktów.") }), button("Start", start));
-
   /* ---------- contact ---------- */
   const C = P.contact;
   [
@@ -274,11 +202,12 @@
   // Discord has no public profile link by user name, so the button copies the name instead.
   if (C.discord) {
     const label = "Discord: " + C.discord;
-    const b = button(label, async () => {
+    const b = el("button", { class: "btn", type: "button", text: label });
+    b.onclick = async () => {
       try { await navigator.clipboard.writeText(C.discord); } catch { return; }
       b.textContent = t("Skopiowano nick");
       setTimeout(() => (b.textContent = label), 1600);
-    });
+    };
     b.setAttribute("aria-live", "polite");
     $("[data-contact]").prepend(b);
   }
